@@ -460,7 +460,7 @@ class ViewController: UIViewController {
 </TabItem>
 </Tabs>
 
-确保禁用沙盒脚本。为此，在 Xcode 中，点击您的应用，然后点击构建设置。过滤脚本并设置 `User Script Sandboxing` 为 `NO`。这一步是为了在调试和发布版本之间正确切换 [Hermes 引擎](https://github.com/facebook/hermes/blob/main/README.md)。
+确保禁用沙盒脚本。为此，在 Xcode 中，点击您的应用，然后点击构建设置。过滤脚本并设置 `User Script Sandboxing` 为 `NO`。这一步是为了在调试和发布版本之间正确切换 [Hermes 引擎](https://github.com/meta/hermes/blob/main/README.md)。
 
 ![Disable Sandboxing](/docs/assets/disable-sandboxing.png)
 

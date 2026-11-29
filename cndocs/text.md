@@ -276,7 +276,7 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
 
 ### `onAccessibilityAction`
 
-当用户执行辅助功能操作时调用。此函数唯一的参数是一个包含要执行的操作名称的事件。
+当用户执行辅助功能操作时调用。事件包含操作名称。对于 Android 上的 `setProgress` 操作，事件还可能包含请求设置的数值。
 
 有关详细信息，请参阅[辅助功能指南](accessibility.md#accessibility-actions)。
 
@@ -446,6 +446,26 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
 | Type   |
 | ------ |
 | string |
+
+---
+
+### `lineBreak` <div className="label android">Android</div>
+
+设置换行规则的严格程度，包括中文和日文文本中哪些字符可以出现在行首或行尾。此属性适用于 Android 13（API 级别 33）及更新版本，早期版本会忽略它。
+
+| Type                                              | Default  |
+| ------------------------------------------------- | -------- |
+| enum(`'auto'`, `'loose'`, `'normal'`, `'strict'`) | `'auto'` |
+
+---
+
+### `lineBreakStrategyIOS` <div className="label ios">iOS</div>
+
+在 iOS 14 及更新版本上设置换行策略。可选值为 `none`、`standard`、`hangul-word` 和 `push-out`。
+
+| Type                                                        | Default  |
+| ----------------------------------------------------------- | -------- |
+| enum(`'none'`, `'standard'`, `'hangul-word'`, `'push-out'`) | `'none'` |
 
 ---
 
@@ -713,13 +733,13 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
 
 ---
 
-### `lineBreakStrategyIOS` <div className="label ios">iOS</div>
+### `wordBreak` <div className="label android">Android</div>
 
-在 iOS 14+上设置换行策略。可能的值有`none`、`standard`、`hangul-word`和`push-out`。
+设置基于词语边界的换行方式。`'auto-phrase'` 会在日文文本的短语边界处换行。此值取决于设备的区域设置，若该设置不支持按短语换行，则此值无效。此属性适用于 Android 13（API 级别 33）及更新版本，早期版本会忽略它。
 
-| Type                                                        | Default  |
-| ----------------------------------------------------------- | -------- |
-| enum(`'none'`, `'standard'`, `'hangul-word'`, `'push-out'`) | `'none'` |
+| Type                              | Default    |
+| --------------------------------- | ---------- |
+| enum(`'normal'`, `'auto-phrase'`) | `'normal'` |
 
 ## 类型定义
 

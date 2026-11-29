@@ -139,7 +139,7 @@ export default MultilineTextInputExample;
 
 为系统提供自动补全提示，从而启用系统级的自动填充。在 Android 上，系统会通过启发式判断内容类型，尽可能提供自动填充。要禁用自动补全，将 `autoComplete` 设为 `off`。
 
-The following values work across platforms:
+下列取值适用于所有平台。
 
 - `additional-name`
 - `address-line1`
@@ -188,7 +188,14 @@ The following values work across platforms:
 
 下列取值仅在 Android 上生效：
 
+- `2fa-app-otp`
+- `email-otp`
+- `flight-confirmation-code`
+- `flight-number`
+- `gift-card-number`
+- `gift-card-pin`
 - `gender`
+- `loyalty-account-number`
 - `name-family`
 - `name-given`
 - `name-middle`
@@ -199,19 +206,24 @@ The following values work across platforms:
 - `password-new`
 - `postal-address`
 - `postal-address-country`
+- `postal-address-dependent-locality`
 - `postal-address-extended`
 - `postal-address-extended-postal-code`
 - `postal-address-locality`
 - `postal-address-region`
+- `postal-address-unit`
+- `promo-code`
 - `sms-otp`
 - `tel-country-code`
 - `tel-device`
 - `tel-national`
+- `upi-vpa`
 - `username-new`
+- `wifi-password`
 
-| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('additional-name', 'address-line1', 'address-line2', 'birthdate-day', 'birthdate-full', 'birthdate-month', 'birthdate-year', 'cc-csc', 'cc-exp', 'cc-exp-day', 'cc-exp-month', 'cc-exp-year', 'cc-number', 'country', 'current-password', 'email', 'family-name', 'given-name', 'honorific-prefix', 'honorific-suffix', 'name', 'new-password', 'off', 'one-time-code', 'postal-code', 'street-address', 'tel', 'username', 'cc-family-name', 'cc-given-name', 'cc-middle-name', 'cc-name', 'cc-type', 'nickname', 'organization', 'organization-title', 'url', 'gender', 'name-family', 'name-given', 'name-middle', 'name-middle-initial', 'name-prefix', 'name-suffix', 'password', 'password-new', 'postal-address', 'postal-address-country', 'postal-address-extended', 'postal-address-extended-postal-code', 'postal-address-locality', 'postal-address-region', 'sms-otp', 'tel-country-code', 'tel-device', 'tel-national', 'username-new') |
+| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('additional-name', 'address-line1', 'address-line2', 'birthdate-day', 'birthdate-full', 'birthdate-month', 'birthdate-year', 'cc-csc', 'cc-exp', 'cc-exp-day', 'cc-exp-month', 'cc-exp-year', 'cc-number', 'country', 'current-password', 'email', 'family-name', 'given-name', 'honorific-prefix', 'honorific-suffix', 'name', 'new-password', 'off', 'one-time-code', 'postal-code', 'street-address', 'tel', 'username', 'cc-family-name', 'cc-given-name', 'cc-middle-name', 'cc-name', 'cc-type', 'nickname', 'organization', 'organization-title', 'url', 'gender', 'name-family', 'name-given', 'name-middle', 'name-middle-initial', 'name-prefix', 'name-suffix', 'password', 'password-new', 'postal-address', 'postal-address-country', 'postal-address-extended', 'postal-address-extended-postal-code', 'postal-address-locality', 'postal-address-region', 'sms-otp', 'tel-country-code', 'tel-device', 'tel-national', 'username-new', '2fa-app-otp', 'email-otp', 'flight-confirmation-code', 'flight-number', 'gift-card-number', 'gift-card-pin', 'loyalty-account-number', 'postal-address-dependent-locality', 'postal-address-unit', 'promo-code', 'upi-vpa', 'wifi-password') |
 
 ---
 
@@ -940,15 +952,17 @@ _iOS Only_
 
 ### `textAlign`
 
-控制输入文字在输入框中的对齐方式，可选值为左对齐、居中或右对齐：
+设置输入框中的文本对齐方式。`start` 和 `end` 根据布局方向将文本分别对齐到起始边和结束边。在从右到左的布局中，`start` 对齐到右边，`end` 对齐到左边。可选值如下。
 
 - `left`
 - `center`
 - `right`
+- `start`
+- `end`
 
-| Type                            |
-| ------------------------------- |
-| enum('left', 'center', 'right') |
+| Type                                            |
+| ----------------------------------------------- |
+| enum('left', 'center', 'right', 'start', 'end') |
 
 ---
 

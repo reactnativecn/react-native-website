@@ -559,8 +559,16 @@ html[data-theme="dark"] article .badge {
 }
 
 html[data-theme="dark"] .alert--secondary {
-  --ifm-alert-background-color: var(--ifm-color-secondary-contrast-background);
-  --ifm-alert-background-color-highlight: rgba(225, 227, 230, 0.15);
+  --ifm-alert-background-color: #343a46;
+  --ifm-alert-background-color-highlight: rgb(225 227 230 / 0.15);
+
+  div[class^="admonitionHeading"] {
+    color: #a5afc4;
+  }
+
+  span[class^="admonitionIcon"] svg {
+    fill: #a5afc4;
+  }
 }
 
 /* Home page */
@@ -1356,7 +1364,9 @@ button[class*="tocCollapsibleButton"] {
   }
 
   .pagination-nav__sublabel {
-    font-size: 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
   }
 
   .pagination-nav__link {
@@ -1742,6 +1752,11 @@ td .label {
       margin-left: 8px;
     }
   }
+}
+
+.markdown :is(ul, ol) .label {
+  padding: 0 8px;
+  line-height: 20px;
 }
 
 /* Label as dot in the right sidebar */

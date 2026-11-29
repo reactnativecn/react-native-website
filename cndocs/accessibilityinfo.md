@@ -100,6 +100,7 @@ static addEventListener(
 | `reduceMotionChanged`                                                                    | 当“减少动态效果”开关状态变化时触发。参数为布尔值：启用为 `true`，否则为 `false`。（在 Android 上，“开发者选项”中的“过渡动画比例”设为“动画关闭”也会返回 `true`。） |
 | `reduceTransparencyChanged`<br/><div className="label two-lines ios">iOS</div>           | 当“降低透明度”开关状态变化时触发。参数为布尔值：启用为 `true`，否则为 `false`。                                                                                   |
 | `screenReaderChanged`                                                                    | 当读屏器状态变化时触发。参数为布尔值：启用为 `true`，否则为 `false`。                                                                                             |
+| `showBordersChanged`<br/><div className="label two-lines ios">iOS</div>                  | 当“显示边框”设置发生变化时触发（iOS 26.1 之前称为“按钮形状”）。事件处理函数接收一个布尔值：启用时为 `true`，否则为 `false`。                                      |
 
 ---
 
@@ -225,6 +226,16 @@ static isScreenReaderEnabled(): Promise<boolean>;
 ```
 
 查询是否启用了读屏器。返回 Promise，启用为 `true`，否则为 `false`。
+
+---
+
+### `isShowBordersEnabled()` <div className="label ios">iOS</div>
+
+```tsx
+static isShowBordersEnabled(): Promise<boolean>;
+```
+
+查询是否启用了“显示边框”设置。此设置会为可轻点的控件显示轮廓，在 iOS 26.1 之前称为“按钮形状”。返回的 Promise 在启用时解析为 `true`，否则为 `false`。在 Android 上始终解析为 `false`。
 
 ---
 

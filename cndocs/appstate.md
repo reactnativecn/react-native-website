@@ -9,14 +9,16 @@ AppState 通常在处理推送通知的时候用来决定内容和对应的行�
 
 ### App States
 
-- `active` - 应用正在前台运行
+- `active` - 应用正在前台运行。
 - `background` - 应用正在后台运行。用户可能面对以下几种情况：
   - 在别的应用中
   - 停留在桌面
-  - [Android] 处在另一个 `Activity` 中，包括临时的系统 Activity，例如自动填充凭据选择器（即便是由你的应用或系统启动的）
-- [iOS] `inactive` - 此状态表示应用正在前后台的切换过程中，或是处在系统的多任务视图、通知中心，又或是处在来电状态中。
+  - <div className="label android">Android</div> 处在另一个 `Activity` 中，包括临时的系统 Activity，例如自动填充凭据选择器（即便是由你的应用或系统启动的）。
+- <div className="label ios">iOS</div> `inactive` - 应用正在前后台之间切换，或暂时处于非活跃状态，例如进入多任务视图、打开通知中心或接到来电。
+- <div className="label ios">iOS</div> `extension` - 应用正在扩展环境中运行。
+- <div className="label ios">iOS</div> `unknown` - 当前应用状态尚不可用。
 
-要了解更多信息，可以阅读 [Apple 的文档](https://developer.apple.com/documentation/uikit/app_and_scenes/managing_your_app_s_life_cycle)。
+更多信息请参阅 [Apple 文档](https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle)和 [Android 文档](https://developer.android.com/guide/components/activities/activity-lifecycle)。
 
 ## 基本用法
 
@@ -76,6 +78,23 @@ export default AppStateExample;
 
 上面的这个例子只会显示"Current state is: active"，这是因为应用只有在 `active` 状态下才能被用户看到。如果你想尝试这段代码，我们建议使用自己的设备而不是内嵌预览。
 
+### Hook
+
+`useAppState` Hook 返回应用的当前状态，并订阅状态变化。状态变化时，调用此 Hook 的组件会重新渲染。
+
+```tsx title="useAppState Hook 示例"
+import {useAppState, Text} from 'react-native';
+
+const AppStateHookExample = () => {
+  const appState = useAppState();
+  return <Text>当前状态：{appState}</Text>;
+};
+
+export default AppStateHookExample;
+```
+
+此 Hook 返回[应用状态值](#app-states)之一。在 `AppState` 报告可识别的状态之前，它会返回 `unknown`。
+
 ---
 
 # 文档
@@ -109,7 +128,7 @@ static addEventListener(
 ): EventSubscription;
 ```
 
-设置一个在 AppState 上发生指定事件类型时调用的函数。`eventType` 的有效值参见[上方列出的事件](#events)。返回 `EventSubscription`。
+设置一个在 AppState 上发生指定事件类型时调用的函数。`type` 的有效值参见[上方列出的事件](#事件)。返回 `EventSubscription`。
 
 ## 属性
 
@@ -117,4 +136,10 @@ static addEventListener(
 
 ```tsx
 static currentState: AppStateStatus;
+```
+
+### `isAvailable`
+
+```tsx
+static isAvailable: boolean;
 ```

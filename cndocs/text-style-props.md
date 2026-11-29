@@ -872,11 +872,11 @@ iOS 上支持通用字体族 `system-ui`、`ui-sans-serif`、`ui-serif`、`ui-mo
 
 ### `textAlign`
 
-指定文本对齐方式。在 Android 上，`'justify'` 值仅在 Oreo（8.0）及以上版本（API 级别 >= 26）上支持。在更低版本的 Android 上会回退为 `left`。
+指定文本对齐方式。`start` 和 `end` 根据布局方向将文本分别对齐到起始边和结束边。在从右到左的布局中，`start` 对齐到右边，`end` 对齐到左边。在 Android 上，`justify` 适用于 Oreo（8.0，API 级别 26）及更新版本。在较早的版本上会回退为 `left`。
 
-| 类型                                                         | 默认值   |
-| ------------------------------------------------------------ | -------- |
-| enum(`'auto'`, `'left'`, `'right'`, `'center'`, `'justify'`) | `'auto'` |
+| 类型                                                                             | 默认值   |
+| -------------------------------------------------------------------------------- | -------- |
+| enum(`'auto'`, `'left'`, `'right'`, `'center'`, `'justify'`, `'start'`, `'end'`) | `'auto'` |
 
 ---
 
@@ -906,11 +906,13 @@ iOS 上支持通用字体族 `system-ui`、`ui-sans-serif`、`ui-serif`、`ui-mo
 
 ---
 
-### `textDecorationStyle` <div className="label ios">iOS</div>
+### `textDecorationStyle`
 
-| 类型                                                | 默认值    |
-| --------------------------------------------------- | --------- |
-| enum(`'solid'`, `'double'`, `'dotted'`, `'dashed'`) | `'solid'` |
+指定下划线或删除线的样式。
+
+| 类型                                                          | 默认值    |
+| ------------------------------------------------------------- | --------- |
+| enum(`'solid'`, `'double'`, `'dotted'`, `'dashed'`, `'wavy'`) | `'solid'` |
 
 ---
 
