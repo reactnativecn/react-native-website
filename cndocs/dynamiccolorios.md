@@ -34,7 +34,7 @@ DynamicColorIOS({
 <TabItem value="ios">
 
 :::info
-`DynamicColorIOS` 函数类似于 iOS 原生方法 [`UIColor colorWithDynamicProvider:`](https://developer.apple.com/documentation/uikit/uicolor/3238040-colorwithdynamicprovider)。
+`DynamicColorIOS` 函数类似于 iOS 原生方法 [`UIColor colorWithDynamicProvider:`](<https://developer.apple.com/documentation/uikit/uicolor/init(dynamicprovider:)>)。
 :::
 
 </TabItem>

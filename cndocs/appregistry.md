@@ -4,8 +4,8 @@ title: AppRegistry
 ---
 
 <div className="banner-native-code-required">
-  <h3>Project with Native Code Required</h3>
-  <p>If you are using the managed Expo workflow there is only ever one entry component registered with <code>AppRegistry</code> and it is handled automatically (or through <a href="https://docs.expo.dev/versions/latest/sdk/register-root-component/">registerRootComponent</a>). You do not need to use this API.</p>
+  <h3>适用于包含原生代码的项目</h3>
+  <p>在 Expo 托管工作流中，<code>AppRegistry</code> 只注册一个入口组件。注册由框架自动处理，也可通过 <a href="https://docs.expo.dev/versions/latest/sdk/expo/#registerrootcomponentcomponent">registerRootComponent</a> 完成，无需直接调用此 API。</p>
 </div>
 
 `AppRegistry` 是运行所有 React Native 应用程序的 JS 入口点。应用程序根组件应使用“AppRegistry.registerComponent”注册自身，然后本机系统可以加载应用程序的捆绑包，然后在准备就绪时通过调用“AppRegistry.runApplication”实际运行该应用程序。
@@ -102,10 +102,11 @@ static registerCancellableHeadlessTask(
 
 **参数：**
 
-| 名称                                                                  | 类型                                     | 描述                                                                                                                                            |
-| --------------------------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --- | --------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| taskKey<br/><div className="标签基本必填两行">必填</div>              | 字符串                                   | 调用 startHeadlessTask 时使用的此任务实例的本机 ID。                                                                                            |
-| taskProvider<br/><div className="label basic required两行">必填</div> | [任务提供程序](appregistry#taskprovider) | 一个承诺返回函数，将从本机端传递的一些数据作为唯一的参数。当 Promise 被解决或拒绝时，本机端会收到此事件的通知，并且它可能会决定销毁 JS 上下文。 |     | taskCancelProvider<br/><div className="label basic required两行">必填</div> | [TaskCancelProvider](appregistry#taskcancelprovider) | 一个不带参数的 void 返回函数；当请求取消时，taskProvider 正在执行的函数应该尽快结束并返回。 |
+| 名称                                                                                | 类型                                                 | 描述                                                                                                                            |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `taskKey`<br/><div className="label basic required two-lines">必填</div>            | `string`                                             | 调用 `startHeadlessTask` 时使用的任务实例原生 ID。                                                                              |
+| `taskProvider`<br/><div className="label basic required two-lines">必填</div>       | [TaskProvider](appregistry#taskprovider)             | 返回 Promise 的函数，接收原生端传入的数据作为唯一参数。Promise 完成或被拒绝时，原生端会收到通知，并可能销毁 JavaScript 上下文。 |
+| `taskCancelProvider`<br/><div className="label basic required two-lines">必填</div> | [TaskCancelProvider](appregistry#taskcancelprovider) | 无参数、无返回值的函数。收到取消请求时，`taskProvider` 中正在运行的函数应尽快结束并返回。                                       |
 
 ---
 

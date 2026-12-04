@@ -175,7 +175,7 @@ export default App;
 
 ### `onAccessibilityAction`
 
-当用户执行无障碍操作时调用。此函数的唯一参数是一个包含要执行的操作名称的事件。
+当用户执行无障碍操作时调用。事件包含操作名称。对于 Android 上的 `setProgress` 操作，事件还可能包含请求设置的数值。
 
 更多信息请参阅[无障碍指南](accessibility.md#accessibility-actions)。
 

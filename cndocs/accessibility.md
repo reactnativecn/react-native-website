@@ -248,7 +248,7 @@ large content viewer 显示时使用的标题文本。
 
 | Type    | Default |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-checked`
 
@@ -256,7 +256,7 @@ large content viewer 显示时使用的标题文本。
 
 | Type             | Default |
 | ---------------- | ------- |
-| boolean, 'mixed' | false   |
+| boolean, 'mixed' | `false` |
 
 ### `aria-disabled`
 
@@ -264,7 +264,7 @@ large content viewer 显示时使用的标题文本。
 
 | Type    | Default |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-expanded`
 
@@ -272,7 +272,7 @@ large content viewer 显示时使用的标题文本。
 
 | Type    | Default |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-hidden`
 
@@ -282,7 +282,7 @@ large content viewer 显示时使用的标题文本。
 
 | Type    | Default |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-label`
 
@@ -327,7 +327,7 @@ large content viewer 显示时使用的标题文本。
 
 | Type    | Default |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-selected`
 
@@ -498,6 +498,8 @@ large content viewer 显示时使用的标题文本。
 - **timer** 计时器。
 - **toolbar** 工具栏容器。
 
+<span id="accessibility-actions" />
+
 ## 无障碍操作（Accessibility Actions）
 
 无障碍操作允许辅助技术以编程方式触发组件动作。要支持它，组件需要：
@@ -517,18 +519,21 @@ large content viewer 显示时使用的标题文本。
 
 支持标准动作时，`name` 可为：
 
-- `'magicTap'` - iOS only - VoiceOver 焦点在组件上/内部时，用户双指双击。
-- `'escape'` - iOS only - VoiceOver 焦点在组件上/内部时，用户执行双指擦拭手势（左、右、左）。
 - `'activate'` - 激活动作。应与普通（非辅助技术）操作保持一致；读屏用户双击组件时触发。
 - `'increment'` - 增加可调整组件值。iOS 上，当组件角色为 `'adjustable'` 且用户聚焦后向上轻扫时，VoiceOver 会生成此动作。Android 上，在 TalkBack 8.1 及更早版本中，用户聚焦组件并按下音量加键时会生成此动作；在 TalkBack 9.1 及更高版本中，它已被“调整阅读控件”手势（在聚焦的控件上向上轻扫）取代。
 - `'decrement'` - 减少可调整组件值。iOS 上，当组件角色为 `'adjustable'` 且用户聚焦后向下轻扫时，VoiceOver 会生成此动作。Android 上，在 TalkBack 8.2 及更早版本中，用户聚焦组件并按下音量减键时会生成此动作；在 TalkBack 9.2 及更高版本中，它已被“调整阅读控件”手势（在聚焦的控件上向下轻扫）取代。
-- `'longpress'` - Android only - 用户聚焦后双击并按住触发；应与普通长按行为一致。
-- `'expand'` - Android only - 展开组件，TalkBack 会播报“已展开”提示。
-- `'collapse'` - Android only - 折叠组件，TalkBack 会播报“已折叠”提示。
+- `'magicTap'` <div className="label ios">iOS</div> - VoiceOver 焦点位于组件上或组件内部时，用户用双指轻点两次。
+- `'escape'` <div className="label ios">iOS</div> - VoiceOver 焦点位于组件上或组件内部时，用户用双指依次向左、向右、向左擦拭。
+- `'longpress'` <div className="label android">Android</div> - 用户将无障碍焦点移到组件上，用单指轻点两次并按住屏幕时触发。此操作的效果应与普通长按一致。
+- `'expand'` <div className="label android">Android</div> - 展开组件，TalkBack 会播报“已展开”提示。
+- `'collapse'` <div className="label android">Android</div> - 折叠组件，TalkBack 会播报“已折叠”提示。
+- `'setProgress'` <div className="label android">Android</div> - 将可调节组件设为指定值。当 Android 提供该值时，可以在 `onAccessibilityAction` 的 `event.nativeEvent.value` 中读取。
 
 `label` 字段对标准动作是可选的，辅助技术会用它来描述某个动作的具体结果。例如，TalkBack 会使用该字段将默认的“双击即可激活”播报替换为类似“双击打开聊天”的自定义描述。对于自定义动作，`label` 是一个本地化字符串，用于向用户描述该动作。
 
-处理动作请求时，实现 `onAccessibilityAction`，其参数事件中包含动作名。示例：
+组件需要实现 `onAccessibilityAction` 来处理动作请求。动作名称位于 `event.nativeEvent.actionName`。对于 Android 上的 `setProgress` 动作，`event.nativeEvent.value` 还可能包含请求设置的数值。
+
+下面的示例展示了如何处理自定义动作。
 
 ```tsx
 <View
