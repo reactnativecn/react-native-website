@@ -1,10 +1,10 @@
 ---
 id: touchablewithoutfeedback
-title: TouchableWithoutFeedback
+title: '🗑️ TouchableWithoutFeedback'
 ---
 
-:::tip
-如果你在寻找更全面且面向未来的触摸输入处理方式，请查看 [Pressable](pressable.md) API。
+:::warning[已弃用]
+`TouchableWithoutFeedback` 已弃用。请改用 [Pressable](pressable.md)。
 :::
 
 除非有充分的理由，否则不要使用此组件。所有响应按压的元素在被触摸时都应该有视觉反馈。

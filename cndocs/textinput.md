@@ -239,7 +239,7 @@ export default MultilineTextInputExample;
 
 ### `autoFocus`
 
-如果为 true，在`componentDidMount`后会获得焦点。默认值为 false。
+设为 `true` 时，输入框会自动获得焦点。默认值为 `false`。
 
 | Type |
 | ---- |
@@ -284,6 +284,88 @@ export default MultilineTextInputExample;
 | Type |
 | ---- |
 | bool |
+
+---
+
+### `conversationContext` <div className="label ios">iOS</div>
+
+描述用户正在回复的聊天或邮件会话。iOS 键盘会根据这些信息，通过 Apple 智能（Apple Intelligence）提供智能回复建议。此属性需要 iOS 18.4 或更高版本，在更早的版本上无效。
+
+请在键盘出现前设置此属性。应用发送或收到消息时，传入一个新对象。传入 `null` 可清除会话上下文。
+
+`kind` 字段决定会话类型。
+
+- `'message'` 表示聊天会话。用户点按智能回复建议时，键盘会将建议文本填入输入框，并照常调用 `onChange` 和 `onChangeText`。
+- `'mail'` 表示邮件会话。键盘不会将智能回复填入输入框。使用 [`onInsertInputSuggestion`](#oninsertinputsuggestion-ios) 接收建议，例如用它来撰写更长的回复。
+- `'base'` 表示通用会话。
+
+```tsx
+<TextInput
+  conversationContext={{
+    kind: 'message',
+    threadIdentifier: 'thread-1',
+    selfIdentifiers: ['me'],
+    responsePrimaryRecipientIdentifiers: ['maya'],
+    participantNameByIdentifier: {maya: {givenName: 'Maya'}},
+    entries: [
+      {
+        entryIdentifier: 'm1',
+        senderIdentifier: 'maya',
+        primaryRecipientIdentifiers: ['me'],
+        sentDate: Date.now(),
+        text: 'How about 7:30, or should we do 8?',
+        dataKind: 'text',
+        wasSentBySelf: false,
+      },
+    ],
+  }}
+/>
+```
+
+所有 `kind` 共用的字段如下。
+
+| Name                                | Type            | Description                                                                                                                                                              |
+| ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| threadIdentifier                    | string          | 会话的唯一标识符，在整个会话期间保持不变。                                                                                                                               |
+| selfIdentifiers                     | array of string | 当前应用用户的标识符。                                                                                                                                                   |
+| responsePrimaryRecipientIdentifiers | array of string | 回复的主要收件人的标识符。                                                                                                                                               |
+| participantNameByIdentifier         | object          | 将每位参与者的标识符映射到姓名对象。姓名字段均为可选，包括 `namePrefix`、`givenName`、`middleName`、`familyName`、`nameSuffix`、`nickname` 和 `phoneticRepresentation`。 |
+| entries                             | array of object | 会话中的消息。参见下文的消息条目字段。                                                                                                                                   |
+
+`kind: 'message'` 还支持以下字段。
+
+| Name   | Type | Description                                         |
+| ------ | ---- | --------------------------------------------------- |
+| isJunk | bool | 可选。会话属于垃圾信息（例如垃圾广告）时为 `true`。 |
+
+`kind: 'mail'` 还支持以下字段。
+
+| Name                                  | Type            | Description                           |
+| ------------------------------------- | --------------- | ------------------------------------- |
+| responseSubject                       | string          | 回复的主题。                          |
+| responseHasCustomSignature            | bool            | 可选。回复包含自定义签名时为 `true`。 |
+| responseSecondaryRecipientIdentifiers | array of string | 回复的抄送和密送收件人的标识符。      |
+
+每个消息条目包含以下字段。
+
+| Name                                  | Type                                                                   | Description                                                                                                           |
+| ------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| entryIdentifier                       | string                                                                 | 条目的唯一标识符。                                                                                                    |
+| senderIdentifier                      | string                                                                 | 发件人的标识符。                                                                                                      |
+| primaryRecipientIdentifiers           | array of string                                                        | 主要收件人的标识符。                                                                                                  |
+| sentDate                              | number                                                                 | 条目的发送时间，使用以毫秒为单位的 Unix 时间戳，例如 `Date.now()`。如果该值不是有效数字，应用会跳过该条目并发出警告。 |
+| text                                  | string                                                                 | 条目的文本内容。                                                                                                      |
+| replyThreadIdentifier                 | string                                                                 | 可选。此条目所回复的条目的 `entryIdentifier`。                                                                        |
+| dataKind                              | enum('text', 'attachment', 'other')                                    | 仅适用于 `kind: 'message'`。条目内容的类型。                                                                          |
+| wasSentBySelf                         | bool                                                                   | 仅适用于 `kind: 'message'`。如果此条目由当前应用用户发送，则为 `true`。                                               |
+| kind                                  | enum('none', 'personal', 'promotion', 'social', 'transaction', 'news') | 仅适用于 `kind: 'mail'`。邮件的类别。                                                                                 |
+| responseSecondaryRecipientIdentifiers | array of string                                                        | 仅适用于 `kind: 'mail'`。此条目的抄送和密送收件人的标识符。                                                           |
+
+键盘只在符合条件时才会显示智能回复建议。例如，在聊天会话中，输入框必须为空，最后一条消息必须由其他人发送。完整条件见 [Apple 关于在聊天或邮件应用中采用智能回复的指南](https://developer.apple.com/documentation/uikit/adopting-smart-reply-in-your-messaging-or-email-app)。
+
+| Type           |
+| -------------- |
+| object, `null` |
 
 ---
 
@@ -629,7 +711,7 @@ _Android Only_
 
 ### `onChangeText`
 
-当文本框内容变化时调用此回调函数。改变后的文字内容会作为参数传递。
+当输入框中的文本发生变化时调用。新的文本作为唯一的字符串参数传递给回调函数。
 
 | Type     |
 | -------- |
@@ -687,9 +769,36 @@ _Android Only_
 
 ---
 
+### `onInsertInputSuggestion` <div className="label ios">iOS</div>
+
+当用户点按需要由应用处理的键盘建议时调用。需要 iOS 18.4 或更高版本。
+
+`nativeEvent.kind` 表示建议的类型。
+
+- `'smartReply'` 对应 [`conversationContext`](#conversationcontext-ios) 中 `kind: 'mail'` 的智能回复。`nativeEvent.smartReply` 包含建议文本。键盘不会将其填入输入框，因此如果未设置此回调，用户点按邮件的智能回复时不会有任何效果。`kind: 'message'` 的智能回复会直接填入输入框，不会触发此回调。
+- `'photoSearch'`（iOS 27 及更高版本）表示键盘检测到了查找照片的请求，例如会话的最后一条消息在索要照片。`whoValues`、`whatValues`、`whereValues` 和 `whenValues` 分别包含要搜索的人物、主题、地点和时间。例如，对于 `photos from Paris last summer`，`whereValues` 为 `['Paris']`，`whenValues` 为 `['last summer']`。
+- `'base'` 表示其他类型的建议。
+
+```tsx
+<TextInput
+  conversationContext={mailContext}
+  onInsertInputSuggestion={({nativeEvent}) => {
+    if (nativeEvent.kind === 'smartReply') {
+      setDraft(nativeEvent.smartReply);
+    }
+  }}
+/>
+```
+
+| Type                                                                                           |
+| ---------------------------------------------------------------------------------------------- |
+| (`{nativeEvent: {kind, smartReply, whoValues, whatValues, whereValues, whenValues} }`) => void |
+
+---
+
 ### `onKeyPress`
 
-当一个键被按下的时候调用此回调。传递给回调函数的参数为`{ nativeEvent: { key: keyValue } }`，其中`keyValue`即为被按下的键。会在 onChange 之前调用。注意：在 Android 上只有软键盘会触发此事件，物理键盘不会触发。
+按键时调用此回调。对于回车键和退格键，`keyValue` 分别为 `'Enter'` 和 `'Backspace'`。其他键返回输入的字符，空格键返回 `' '`。此回调在 `onChange` 之前触发。在 Android 上，只有软键盘输入会触发此回调。
 
 | Type                                        |
 | ------------------------------------------- |
@@ -709,7 +818,7 @@ _Android Only_
 
 ### `onScroll`
 
-在内容滚动时持续调用，传回参数的格式形如`{ nativeEvent: { contentOffset: { x, y } } }`。也可能包含其他和滚动事件相关的参数，但是在 Android 上，出于性能考虑，不会提供`contentSize`参数。
+输入框内容滚动时调用。事件也可能包含 `ScrollEvent` 的其他属性。在 Android 上，出于性能考虑，事件不提供 `contentSize`。
 
 | Type                                                |
 | --------------------------------------------------- |
@@ -719,7 +828,7 @@ _Android Only_
 
 ### `onSelectionChange`
 
-光标位置变化时，传回参数的格式形如`{ nativeEvent: { selection: { start, end } } }`。
+文本选区发生变化时调用，包括移动光标时。
 
 | Type                                                  |
 | ----------------------------------------------------- |
@@ -729,13 +838,13 @@ _Android Only_
 
 ### `onSubmitEditing`
 
-此回调函数当软键盘的`确定`/`提交`按钮被按下的时候调用此函数，所传参数为`{nativeEvent: {text, eventCount, target}}`。
+按下键盘上的提交键时调用此回调。
 
 | Type                                                  |
 | ----------------------------------------------------- |
 | (`{nativeEvent: {text, eventCount, target}}`) => void |
 
-Note that on iOS this method isn't called when using `keyboardType="phone-pad"`.
+在 iOS 上，使用 `keyboardType="phone-pad"` 时不会触发此回调。
 
 ---
 
@@ -867,7 +976,7 @@ _iOS Only_
 
 ### `selectionColor`
 
-设置输入框高亮时的颜色（还包括光标）。
+设置输入框的选区高亮、选区拖动手柄和光标的颜色。
 
 | Type               |
 | ------------------ |

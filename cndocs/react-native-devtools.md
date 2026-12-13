@@ -5,7 +5,7 @@ title: React Native DevTools
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
 
-React Native DevTools 是我们为 React Native 打造的现代调试体验。它从零开始专门构建，旨在比以前的调试方法更加集成、准确和可靠。
+React Native DevTools 是 React Native 的调试工具，可用于检查 JavaScript 的执行情况、分析性能和查看 React 组件等。
 
 ![React Native DevTools 打开到"欢迎"面板](/docs/assets/debugging-rndt-welcome-083.jpg)
 
@@ -57,7 +57,7 @@ Sources 面板允许你查看应用的源文件并注册断点。使用断点定
 - 使用 `debugger;` 语句可以从文本编辑器快速设置断点。它会通过 Fast Refresh 立即到达设备。
 - 有多种断点类型！例如，[条件断点和日志点](https://developer.chrome.com/docs/devtools/javascript/breakpoints#overview)。
 
-### Network <div className="label primary">自 0.83 起</div>
+### Network
 
 ![React Native DevTools Network 面板中的网络请求](/docs/assets/debugging-rndt-network.jpg)
 
@@ -66,34 +66,24 @@ Network 面板允许你查看和检查应用发出的网络请求。记录的请
 打开 DevTools 时网络请求会自动记录。我们支持 Chrome 的大部分功能，但有一些例外。详见下文。
 
 <details>
-<summary><strong>💡 网络事件覆盖范围、Expo 支持</strong></summary>
+<summary><strong>💡 网络事件覆盖范围与限制</strong></summary>
 
 **哪些网络事件会被捕获？**
 
-目前，我们记录所有通过 `fetch()`、`XMLHttpRequest` 和 `<Image>` 发起的网络调用——对自定义网络库（如 Expo Fetch）的支持将在后续添加。
+React Native 会记录通过 `fetch()`、`XMLHttpRequest`、`WebSocket` 和 `<Image>` 发起的所有网络调用。
 
-**Expo Network 差异**
+对于 WebSocket 连接，Network 面板会显示握手请求头和响应头，以及发送和接收的每条消息。Performance 面板只显示 HTTP 请求等网络事件，其中没有 WebSocket 事件。
 
-因此，使用 Expo 的应用将继续看到"Expo Network"面板——这是 Expo 框架的单独实现，它会记录这些额外的请求来源，但功能稍有减少。
-
-- 覆盖 Expo 特定的网络事件。
-- 不支持请求发起者信息。
-- 不集成 Performance 面板。
-
-我们正在与 Expo 合作，计划在未来版本中将 Expo Fetch 和第三方网络库集成到我们新的 Network 检查管道中。
+从 Expo SDK 59 起，使用 Expo 的应用也使用完整的 Network 面板。面板还会记录通过 `expo/fetch`、`expo-image` 和 `expo-asset` 发出的请求。
 
 **尚未实现的功能**
 
-在发布时，以下功能在 React Native 中尚不支持：
+React Native 目前尚未支持以下功能：
 
-- WebSocket 事件
 - 网络响应模拟
 - 模拟网络限速
 
-</details>
-
-<details>
-<summary><strong>💡 响应预览缓冲区大小</strong></summary>
+**响应预览缓冲区大小**
 
 如果你正在检查大量响应数据，请注意响应预览缓存在设备上的缓冲区中，最大大小为 100MB。这意味着如果缓存变得过大，我们可能会清除响应预览（但不会清除元数据），最旧的请求最先被清除。
 
@@ -104,9 +94,9 @@ Network 面板允许你查看和检查应用发出的网络请求。记录的请
 - 使用 Initiator 标签页查看应用中网络请求发起的调用栈。
 - 网络事件也会显示在 Performance 面板的 Network 轨道中。
 
-### Performance <div className="label primary">自 0.83 起</div>
+### Performance
 
-![React Native DevTools Performance 面板中的性能追踪](/docs/assets/debugging-rndt-performance.jpg)
+![React Native DevTools Performance 面板中带有截图的性能追踪](/docs/assets/debugging-rndt-performance-filmstrip.jpg)
 
 性能追踪允许你在应用中录制性能会话，以了解 JavaScript 代码的运行情况以及哪些操作耗时最多。在 React Native 中，我们在单个性能时间线中展示 JavaScript 执行、React 性能轨道、网络事件和自定义 [User Timings](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/User_timing)。
 
