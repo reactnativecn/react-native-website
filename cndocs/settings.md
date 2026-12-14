@@ -3,17 +3,17 @@ id: settings
 title: Settings
 ---
 
-`Settings`是对[`NSUserDefaults`](https://developer.apple.com/documentation/foundation/nsuserdefaults)的封装。它是iOS平台上的一种持久的键值对存储。
+`Settings` 封装了 [`NSUserDefaults`](https://developer.apple.com/documentation/foundation/nsuserdefaults)。这是仅在 iOS 上可用的持久键值存储。
 
 ## 示例
 
-```SnackPlayer name=Settings%20Example&supportedPlatforms=ios
+```SnackPlayer name=Settings%20Example&supportedPlatforms=ios&ext=tsx
 import {useState} from 'react';
 import {Button, Settings, StyleSheet, Text} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
 const App = () => {
-  const [data, setData] = useState(() => Settings.get('data'));
+  const [data, setData] = useState(() => Settings.get<string>('data'));
 
   return (
     <SafeAreaProvider>
@@ -66,7 +66,7 @@ export default App;
 static clearWatch(watchId: number);
 ```
 
-`watchId` is the number returned by `watchKeys()` when the subscription was originally configured.
+`watchId` 是调用 `watchKeys()` 建立订阅时返回的数字标识符。
 
 ---
 
@@ -76,7 +76,7 @@ static clearWatch(watchId: number);
 static get(key: string): any;
 ```
 
-Get the current value for a given `key` in `NSUserDefaults`.
+获取 `NSUserDefaults` 中与给定 `key` 对应的当前值。
 
 ---
 
@@ -86,7 +86,7 @@ Get the current value for a given `key` in `NSUserDefaults`.
 static set(settings: Record<string, any>);
 ```
 
-Set one or more values in `NSUserDefaults`.
+在 `NSUserDefaults` 中设置一个或多个值。
 
 ---
 
@@ -96,8 +96,8 @@ Set one or more values in `NSUserDefaults`.
 static watchKeys(keys: string | array<string>, callback: () => void): number;
 ```
 
-Subscribe to be notified when the value for any of the keys specified by the `keys` parameter has been changed in `NSUserDefaults`. Returns a `watchId` number that may be used with `clearWatch()` to unsubscribe.
+订阅 `NSUserDefaults` 的变更。当 `keys` 中任意键对应的值发生变化时，调用 `callback`。返回数字标识符 `watchId`，可传给 `clearWatch()` 取消订阅。
 
 :::note
-`watchKeys()` by design ignores internal `set()` calls and fires callback only on changes preformed outside of React Native code.
+`watchKeys()` 仅在 React Native 代码之外修改设置值时触发回调，会忽略内部的 `set()` 调用。
 :::

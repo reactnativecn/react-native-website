@@ -16,6 +16,11 @@ title: Pressable
 在被 `Pressable` 包装的元素上：
 
 - [`onPressIn`](#onpressin) 在按压时被调用。
+
+  :::note
+  `ScrollView` 内的 `Pressable` 默认会等待 130 毫秒再调用 `onPressIn`，让滚动视图有时间在按压反馈出现前接管触摸事件。`ScrollView` 外的 `Pressable` 不受此默认延迟影响。
+  :::
+
 - [`onPressOut`](#onpressout) 在按压动作结束后被调用。
 
 在按下 [`onPressIn`](#onpressin) 后，将会出现如下两种情况的一种：
@@ -27,7 +32,7 @@ title: Pressable
 
 手指的精准度终究不是很精确，人们经常会不小心按错了或者错过了触发区域。为了帮助解决这个问题，`Pressable` 提供了一个可选项 `HitRect`，可以用来定义相对于包裹元素的有效触控距离。在 `HitRect` 内的任何地方都可以触发按压动作。
 
-`PressRect` 在保持激活状态的同时，允许用户按压时在元素及设定的范围内滑动，使触控更加优雅。试想一下缓慢地滑动着离开按下的按钮。
+`PressRect` 允许手指滑出元素及其 `HitRect`，同时保持按压激活，松手时仍可触发 `onPress`。例如，按住按钮后慢慢将手指滑出按钮。
 
 :::note
 触控区域不会超出绑定的父级 view，在按压到重叠的兄弟视图时，z-index 更高的那个视图会更优先。
@@ -110,6 +115,63 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
+## 替换 Touchable 组件 {/* #replacing-touchable-components */}
+
+使用 `Pressable` 替换已弃用的 Touchable 组件。以下示例展示了几种常见的替代写法，你可以根据应用的需要调整样式和交互反馈。
+
+### `TouchableOpacity`
+
+根据 `pressed` 状态设置不透明度。
+
+```tsx
+<Pressable
+  onPress={onPress}
+  style={({pressed}) => [
+    styles.button,
+    {backgroundColor: '#61DAFB', opacity: pressed ? 0.2 : 1},
+  ]}>
+  <Text>Press me</Text>
+</Pressable>
+```
+
+### `TouchableHighlight`
+
+在按下时改变背景颜色，模拟底色透出的效果。
+
+```tsx
+<Pressable
+  onPress={onPress}
+  style={({pressed}) => [
+    styles.button,
+    {backgroundColor: pressed ? '#087EA4' : '#61DAFB'},
+  ]}>
+  <Text>Press me</Text>
+</Pressable>
+```
+
+### `TouchableNativeFeedback`
+
+使用 `android_ripple` 在 Android 上显示波纹效果。
+
+```tsx
+<Pressable
+  onPress={onPress}
+  android_ripple={{color: '#61DAFB'}}
+  style={styles.button}>
+  <Text>Press me</Text>
+</Pressable>
+```
+
+### `TouchableWithoutFeedback`
+
+如果不需要视觉反馈，可以使用 `Pressable`，无需为按下状态设置样式。
+
+```tsx
+<Pressable onPress={onPress}>
+  <Text>Press me</Text>
+</Pressable>
+```
+
 ## Props
 
 ### `android_disableSound` <div className="label android">Android</div>
@@ -130,19 +192,11 @@ export default App;
 
 ### `children`
 
-接收按压状态布尔值的子节点或函数。
+可以是子节点，也可以是接收布尔值的函数。该布尔值表示组件当前是否处于按下状态。
 
 | Type                     |
 | ------------------------ |
 | [React Node](react-node) |
-
-### `unstable_pressDelay`
-
-按下后到调用 `onPressIn` 之前的等待时长（毫秒）。
-
-| Type   |
-| ------ |
-| number |
 
 ### `delayLongPress`
 
@@ -202,7 +256,7 @@ export default App;
 
 ### `onPressIn`
 
-在 `onPressOut` 和 `onPress` 之前，按压后立即调用。
+按下时调用，先于 `onPressOut` 和 `onPress`。通常会立即调用，但可以设置按压延迟。详情见 [`unstable_pressDelay`](#unstable_pressdelay)。
 
 | Type                                                   |
 | ------------------------------------------------------ |
@@ -248,6 +302,14 @@ export default App;
 | ------- | ------- |
 | boolean | `false` |
 
+### `unstable_pressDelay`
+
+按下后到调用 `onPressIn` 之前的等待时长（毫秒）。启用滚动视图的按压延迟时，此属性会覆盖 `ScrollView` 内 `Pressable` 默认的 130 毫秒延迟。设为 `0` 可恢复此前默认的无延迟行为。
+
+| Type   |
+| ------ |
+| number |
+
 ## 类型定义
 
 ### RippleConfig
@@ -260,9 +322,10 @@ export default App;
 
 **Properties:**
 
-| Name       | Type            | Required | Description                                                                                                                  |
-| ---------- | --------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| color      | [color](colors) | No       | 定义波纹的颜色。                                                                                                             |
-| borderless | boolean         | No       | 定义波纹效果是否包含边框。                                                                                                   |
-| radius     | number          | No       | 定义波纹的半径。                                                                                                             |
-| foreground | boolean         | No       | 设为 true 可将波纹效果添加到视图的前景而非背景。当子视图有自己的背景色或者你在显示图片时，这很有用，可以避免波纹效果被遮挡。 |
+| Name       | Type                                              | Required | Description                                                                                                                  |
+| ---------- | ------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| color      | [color](colors) 或 [PlatformColor](platformcolor) | No       | 定义波纹的颜色。                                                                                                             |
+| borderless | boolean                                           | No       | 定义波纹效果是否包含边框。                                                                                                   |
+| radius     | number                                            | No       | 定义波纹的半径。                                                                                                             |
+| foreground | boolean                                           | No       | 设为 true 可将波纹效果添加到视图的前景而非背景。当子视图有自己的背景色或者你在显示图片时，这很有用，可以避免波纹效果被遮挡。 |
+| alpha      | number                                            | No       | 控制波纹的不透明度。取值范围为 `0.0`（完全透明）到 `1.0`（完全不透明）。该值会叠加应用于颜色自身已有的 alpha 值。            |

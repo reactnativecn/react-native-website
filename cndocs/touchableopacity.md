@@ -1,13 +1,13 @@
 ---
 id: touchableopacity
-title: TouchableOpacity
+title: '🗑️ TouchableOpacity'
 ---
 
-:::tip
-如果你正在寻找一种更全面且面向未来的方式来处理触摸输入，请查看 [Pressable](pressable.md) API。
+:::warning[已弃用]
+`TouchableOpacity` 已弃用。请改用 [Pressable](pressable.md)。
 :::
 
-本组件用于封装视图，使其可以正确响应触摸操作。当按下的时候，封装的视图的不透明度会降低。
+本组件用于封装视图，使其可以正确响应触摸操作。按下时，被封装视图的不透明度会降低，使视图变暗。
 
 不透明度的变化是通过把子元素封装在一个 `Animated.View` 中来实现的，这个动画视图会被添加到视图层级中，少数情况下有可能会影响到布局。
 

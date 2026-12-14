@@ -1,13 +1,13 @@
 ---
 id: touchablenativefeedback
-title: TouchableNativeFeedback
+title: '🗑️ TouchableNativeFeedback'
 ---
 
-:::tip
-如果你正在寻找一种更全面、更面向未来的处理触摸输入的方式，请查看 [Pressable](pressable.md) API。
+:::warning[已弃用]
+`TouchableNativeFeedback` 已弃用。请改用 [Pressable](pressable.md)。
 :::
 
-本组件用于封装视图，使其可以正确响应触摸操作（仅限 Android 平台）。在 Android 设备上，这个组件利用原生状态来渲染触摸的反馈。
+本组件用于封装视图，使其可以正确响应触摸操作（仅限 Android 平台）。在 Android 上，该组件使用原生的状态可绘制对象来显示触摸反馈。
 
 目前它只支持一个单独的 View 实例作为子节点。在底层实现上，实际会创建一个新的 RCTView 节点替换当前的子 View，并附带一些额外的属性。
 

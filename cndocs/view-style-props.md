@@ -74,13 +74,21 @@ export default App;
 
 ### `backgroundImage`
 
-`backgroundImage` 提供了使用类似 Web 的语法绘制 [`linear-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient) 和 [`radial-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient) 的能力。
+`backgroundImage` 支持类似 Web 的语法，可以通过 [`url()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/url_function) 绘制背景图片，也可以使用 [`linear-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient)、[`radial-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient) 或 [`conic-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/conic-gradient) 绘制渐变。
 
 ```tsx
 // Simple usage:
+<View style={{ backgroundImage: 'url("https://example.com/image.png")' }} />
+
+// Gradients usage:
 <View style={{ backgroundImage: 'linear-gradient(45deg, blue, red)' }} />
 
 <View style={{ backgroundImage: 'radial-gradient(ellipse farthest-corner at 30% 40%, red, blue)' }} />
+
+<View style={{ backgroundImage: 'conic-gradient(from 45deg at 30% 70%, red, blue, red)' }} />
+
+// Combine multiple layers (the first one is drawn on top):
+<View style={{ backgroundImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6)), url("https://example.com/image.png")' }} />
 
 // Also with PlatformColor:
 <View
@@ -110,10 +118,11 @@ export default App;
 
 - <a href={`https://github.com/react/react-native/blob/${getCoreBranchNameForCurrentVersion()}/packages/rn-tester/js/examples/LinearGradient/LinearGradientExample.js`}>LinearGradientExample.js</a>
 - <a href={`https://github.com/react/react-native/blob/${getCoreBranchNameForCurrentVersion()}/packages/rn-tester/js/examples/RadialGradient/RadialGradientExample.js`}>RadialGradientExample.js</a>
+- <a href={`https://github.com/react/react-native/blob/${getCoreBranchNameForCurrentVersion()}/packages/rn-tester/js/examples/BackgroundImage/BackgroundImageExample.js`}>BackgroundImageExample.js</a>
 
-| 类型                                                                                                                                                                                               |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| string, array of objects: `{type: 'linear-gradient', direction: string, colorStops: object[] }`, `{type: 'radial-gradient', shape: string, position: object, size: string, colorStops: object[] }` |
+| 类型                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| string，或由以下对象组成的数组：`{type: 'linear-gradient', direction: string, colorStops: object[] }`、`{type: 'radial-gradient', shape: string, position: object, size: string, colorStops: object[] }`、`{type: 'conic-gradient', from: string, position: object, colorStops: object[] }` |
 
 ---
 
@@ -528,17 +537,17 @@ export default App;
 - `luminosity`：使用源颜色的亮度与背景颜色的色相和饱和度创建颜色。产生与 color 模式相反的效果。
 - `plus-lighter`：将源和目标颜色通道相加，每个通道限制在最大值。
 
-| 类型                                                                                                                                                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| enum(`'normal'`, `'multiply'`, `'screen'`, `'overlay'`, `'darken'`, `'lighten'`, `'color-dodge'`, `'color-burn'`, `'hard-light'`, `'soft-light'`, `'difference'`, `'exclusion'`, `'hue'`, `'saturation'`, `'color'`, `'luminosity'`, `'plus-lighter'`) |
+| 类型                                                                                                                                                                                                                                                   | 默认值     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
+| enum(`'normal'`, `'multiply'`, `'screen'`, `'overlay'`, `'darken'`, `'lighten'`, `'color-dodge'`, `'color-burn'`, `'hard-light'`, `'soft-light'`, `'difference'`, `'exclusion'`, `'hue'`, `'saturation'`, `'color'`, `'luminosity'`, `'plus-lighter'`) | `'normal'` |
 
 ---
 
 ### `opacity`
 
-| 类型   |
-| ------ |
-| number |
+| 类型   | 默认值 |
+| ------ | ------ |
+| number | `1.0`  |
 
 ---
 
@@ -578,9 +587,9 @@ export default App;
 
 设置元素轮廓的样式。更多详情请参阅 [web 文档](https://developer.mozilla.org/en-US/docs/Web/CSS/outline-style)。
 
-| 类型                                    |
-| --------------------------------------- |
-| enum(`'solid'`, `'dotted'`, `'dashed'`) |
+| 类型                                    | 默认值    |
+| --------------------------------------- | --------- |
+| enum(`'solid'`, `'dotted'`, `'dashed'`) | `'solid'` |
 
 ---
 

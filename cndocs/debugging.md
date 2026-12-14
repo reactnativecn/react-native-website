@@ -95,10 +95,4 @@ LogBox 会将来自 React 的某些错误视为警告，这意味着它们不会
 
 ## 性能监视器
 
-在 Android 和 iOS 上，开发期间可以通过在开发者菜单中选择 **"Perf Monitor"** 来切换应用内性能叠加层。有关此功能的更多信息，请参阅[这里](/docs/performance)。
-
-![iOS 和 Android 上的性能监视器叠加层](/docs/assets/debugging-performance-monitor.jpg)
-
-:::info
-性能监视器运行在应用内，只能作为参考。要获得准确的性能测量结果，我们建议使用 Android Studio 和 Xcode 中的原生工具。
-:::
+请参阅[其他调试功能中的性能监视器](./other-debugging-features.md#性能监视器)。

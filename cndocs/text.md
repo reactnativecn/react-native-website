@@ -641,6 +641,8 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
 
 在文本布局更改时调用。
 
+此事件在文本绘制完成后触发。若要在第一帧绘制前读取各行的布局信息，请在布局 Effect 中调用 [`getTextLayout()`](text#gettextlayout)。
+
 | Type                                                 |
 | ---------------------------------------------------- |
 | ([`TextLayoutEvent`](text#textlayoutevent)) => mixed |
@@ -659,9 +661,11 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
 
 ### `ref`
 
-一个 ref 设置器，在挂载时会被赋值一个[元素节点](element-nodes)。
+组件挂载时，`ref` 会接收一个[元素节点](element-nodes)。
 
-注意`Text`组件不提供文本节点，就像 Web 上的段落元素（`<p>`）是元素节点而不是文本节点一样。文本节点可以作为其子节点找到。
+与 Web 上的段落元素（`<p>`）一样，`Text` 组件本身对应元素节点。文本节点是它的子节点。
+
+如果 `Text` 没有嵌套在另一个 `Text` 中，该元素节点还提供 [`getTextLayout()`](text#gettextlayout) 方法。
 
 ---
 
@@ -741,11 +745,50 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
 | --------------------------------- | ---------- |
 | enum(`'normal'`, `'auto-phrase'`) | `'normal'` |
 
+## Methods
+
+### `getTextLayout()`
+
+```tsx
+getTextLayout(): {lines: TextLayout[]};
+```
+
+同步返回最近一次文本布局的结果。返回值的结构与 [`onTextLayout`](text#ontextlayout) 的 `nativeEvent` 相同。`lines` 数组包含每一行已渲染文本对应的 [`TextLayout`](text#textlayout) 对象。
+
+`onTextLayout` 在文本绘制完成后触发，因此依赖文本行布局的界面可能会在最初几帧显示错误的布局。可以在 [`useLayoutEffect`](https://zh-hans.react.dev/reference/react/useLayoutEffect) 中调用 `getTextLayout()`，在第一帧绘制前读取各行的布局信息。
+
+```tsx
+function Caption({text}) {
+  const textRef = useRef(null);
+  const [lineCount, setLineCount] = useState(0);
+
+  useLayoutEffect(() => {
+    const layout = textRef.current?.getTextLayout?.();
+    setLineCount(layout?.lines.length ?? 0);
+  }, [text]);
+
+  return (
+    <Text ref={textRef} onTextLayout={() => {}}>
+      {text}
+    </Text>
+  );
+}
+```
+
+:::note
+
+- 只有为未嵌套在其他 `Text` 组件中的 `Text` 传入 `ref` 时，才可以调用此方法。
+- 必须为该 `Text` 提供 [`onTextLayout`](text#ontextlayout) 处理函数，否则 `lines` 为空数组。
+- 新内容尚未完成布局时，`lines` 也为空数组，例如文本处于隐藏状态时。
+- 与 `onTextLayout` 一样，每行的 `text` 取决于平台，可能与实际绘制的文本不同。例如，某些平台返回的截断行末尾没有省略号。
+
+:::
+
 ## 类型定义
 
 ### TextLayout
 
-`TextLayout` 对象是 [`TextLayoutEvent`](text#textlayoutevent) 回调的一部分，包含了 `Text` 行的测量数据。
+`TextLayout` 对象包含 `Text` 中一行文本的测量数据。[`TextLayoutEvent`](text#textlayoutevent) 和 [`getTextLayout()`](text#gettextlayout) 都通过 `lines` 提供这些对象。
 
 #### 示例
 
@@ -756,6 +799,7 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
     descender: 4,
     width: 28.224,
     height: 18.624,
+    text: 'Hello',
     xHeight: 6.048,
     x: 0,
     y: 0
@@ -764,16 +808,17 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
 
 #### 属性
 
-| Name      | Type   | Optional | Description                            |
-| --------- | ------ | -------- | -------------------------------------- |
-| ascender  | number | No       | 文本布局变化后的行上升高度。           |
-| capHeight | number | No       | 大写字母基线以上的部分的高度。         |
-| descender | number | No       | 文本布局变化后的行下降高度。           |
-| height    | number | No       | 文本布局变化后的行高。                 |
-| width     | number | No       | 文本布局变化后的线条宽度。             |
-| x         | number | No       | 线条在 Text 组件内的 X 坐标。          |
-| xHeight   | number | No       | 基线与中线之间的距离（小写字母大小）。 |
-| y         | number | No       | 线条在 Text 组件内的 Y 坐标。          |
+| Name      | Type   | Optional | Description                                            |
+| --------- | ------ | -------- | ------------------------------------------------------ |
+| ascender  | number | No       | 文本布局变化后的行上升高度。                           |
+| capHeight | number | No       | 大写字母基线以上的部分的高度。                         |
+| descender | number | No       | 文本布局变化后的行下降高度。                           |
+| height    | number | No       | 文本布局变化后的行高。                                 |
+| text      | string | No       | 该行的文本。内容取决于平台，可能与实际绘制的文本不同。 |
+| width     | number | No       | 文本布局变化后的线条宽度。                             |
+| x         | number | No       | 线条在 Text 组件内的 X 坐标。                          |
+| xHeight   | number | No       | 基线与中线之间的距离（小写字母大小）。                 |
+| y         | number | No       | 线条在 Text 组件内的 Y 坐标。                          |
 
 ### TextLayoutEvent
 
