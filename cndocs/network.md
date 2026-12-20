@@ -273,6 +273,37 @@ ws.onclose = e => {
 * 基于 cookie 的身份验证目前不稳定。您可以在此处查看引发的一些问题：https://github.com/react/react-native/issues/23185
 * 在 iOS 上，至少在通过 `302` 重定向时，如果存在 `Set-Cookie` 标头，则 cookie 不会正确设置。由于无法手动处理重定向，由过期会话引起的重定向可能会导致无限请求的死循环发生。
 
+## 在 Android 上使用 OkHttp 5
+
+从 React Native 0.89.1 开始，可以在 `android/app/build.gradle` 中添加 OkHttp 5：
+
+```groovy
+// android/app/build.gradle
+dependencies {
+  implementation("com.squareup.okhttp3:okhttp:5.5.1")
+}
+```
+
+如果应用或其依赖使用 `JavaNetCookieJar` 或 `JavaNetAuthenticator`，还需要添加同版本的 `okhttp-urlconnection`：
+
+```groovy
+// android/app/build.gradle
+dependencies {
+  implementation("com.squareup.okhttp3:okhttp-urlconnection:5.5.1")
+}
+```
+
+`react-android` 依赖 OkHttp 4 版本的 `okhttp-urlconnection`。React Native 不会使用该依赖，而且它与 OkHttp 5 不兼容。如需从应用中移除它，可以从 `react-android` 以及其他引入它的依赖中排除：
+
+```groovy
+// android/app/build.gradle
+dependencies {
+  implementation("com.facebook.react:react-android") {
+    exclude group: "com.squareup.okhttp3", module: "okhttp-urlconnection"
+  }
+}
+```
+
 ## 在 iOS 上配置 NSURLSession
 
 对于一些应用程序，为在运行在 iOS 上的 React Native 应用程序中用于网络请求的底层`NSURLSession`提供自定义的`NSURLSessionConfiguration`可能是合适的。例如，可能需要为所有来自应用程序的网络请求设置自定义用户代理字符串，或者使用一个短暂的`NSURLSessionConfiguration`提供给`NSURLSession`。函数`RCTSetCustomNSURLSessionConfigurationProvider`允许进行这样的定制。记得在调用`RCTSetCustomNSURLSessionConfigurationProvider`的文件中添加以下导入：

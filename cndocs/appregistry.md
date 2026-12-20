@@ -115,18 +115,34 @@ static registerCancellableHeadlessTask(
 ```tsx
 static registerComponent(
   appKey: string,
-  getComponentFunc: ComponentProvider,
-  section?: boolean,
+  componentProvider: ComponentProvider,
+  rootConfigOrDeprecatedSection?: RootConfig | boolean,
 ): string;
 ```
 
+为给定的 app key 注册根组件。原生系统随后可以使用相同的 key 调用 `runApplication` 来运行应用。
+
 **参数：**
 
-| 名称                                                               | 类型       |
-| ------------------------------------------------------------------ | ---------- |
-| appKey <div className="label basic required">必需</div>            | 字符串     |
-| componentProvider <div className="label basic required">必需</div> | 组件提供者 |
-| 部分                                                               | 布尔       |
+| 名称                                                               | 类型                                          | 描述                                                    |
+| ------------------------------------------------------------------ | --------------------------------------------- | ------------------------------------------------------- |
+| appKey <div className="label basic required">必需</div>            | 字符串                                        | 用于运行应用的 key。                                    |
+| componentProvider <div className="label basic required">必需</div> | 组件提供者                                    | 返回根组件的函数。                                      |
+| rootConfigOrDeprecatedSection                                      | [RootConfig](appregistry#rootconfig) 或布尔值 | 创建该应用 React 根节点的选项；未提供的选项使用默认值。 |
+
+例如，将未捕获的渲染错误发送到自定义错误报告服务：
+
+```tsx
+AppRegistry.registerComponent('Appname', () => App, {
+  onUncaughtError(error, errorInfo) {
+    reportError(error, errorInfo.componentStack);
+  },
+});
+```
+
+:::warning[已弃用]
+将布尔值作为第三个参数来注册 section 已弃用，并会输出警告。请改用 [`registerSection()`](appregistry#registersection)。
+:::
 
 ---
 
@@ -187,15 +203,17 @@ static registerRunnable(appKey: string, func: Runnable): string;
 static registerSection(
   appKey: string,
   component: ComponentProvider,
+  renderRootOptions?: RootConfig,
 );
 ```
 
 **参数：**
 
-| 名称                                                    | 类型       |
-| ------------------------------------------------------- | ---------- |
-| appKey <div className="label basic required">必需</div> | 字符串     |
-| 组件 <div className="label basic required">必需</div>   | 组件提供者 |
+| 名称                                                    | 类型                                 |
+| ------------------------------------------------------- | ------------------------------------ |
+| appKey <div className="label basic required">必需</div> | 字符串                               |
+| 组件 <div className="label basic required">必需</div>   | 组件提供者                           |
+| renderRootOptions                                       | [RootConfig](appregistry#rootconfig) |
 
 ---
 
@@ -305,15 +323,37 @@ static unmountApplicationComponentAtRootTag(rootTag: number);
 
 **特性：**
 
-| 名称                                                    | 类型       |
-| ------------------------------------------------------- | ---------- |
-| appKey <div className="label basic required">必需</div> | 字符串     |
-| 组件                                                    | 组件提供者 |
-| 运行                                                    | 功能       |
-| 部分                                                    | 布尔       |
+| 名称                                                    | 类型                                 |
+| ------------------------------------------------------- | ------------------------------------ |
+| appKey <div className="label basic required">必需</div> | 字符串                               |
+| 组件                                                    | 组件提供者                           |
+| 运行                                                    | 功能                                 |
+| 部分                                                    | 布尔                                 |
+| renderRootOptions                                       | [RootConfig](appregistry#rootconfig) |
 
-:::注意
-每个配置都应该设置“组件”或“运行”功能。
+:::note
+每个配置都应设置 `component` 或 `run` 函数。`renderRootOptions` 仅适用于设置了 `component` 的配置。
+:::
+
+### RootConfig
+
+React Native 运行已注册组件时创建的 React 根节点选项。它们对应 React [`createRoot`](https://react.dev/reference/react-dom/client/createRoot#parameters) 的 `identifierPrefix` 和错误处理选项。未提供的选项会使用 React Native 默认值。
+
+| 类型 |
+| ---- |
+| 对象 |
+
+**属性：**
+
+| 名称               | 类型   | 描述                                                                                                                           |
+| ------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| onUncaughtError    | 函数   | 未被错误边界捕获的错误发生时调用，参数包含错误和 `componentStack`。默认情况下，React Native 会将错误报告为致命异常。           |
+| onCaughtError      | 函数   | 错误边界捕获错误时调用，参数包含错误、`componentStack` 和 `errorBoundary`。默认情况下，React Native 会将错误报告为非致命异常。 |
+| onRecoverableError | 函数   | React 自动从错误中恢复时调用，参数包含错误和 `componentStack`。默认情况下，React Native 会将错误记录为警告。                   |
+| identifierPrefix   | 字符串 | 为 [`useId`](https://react.dev/reference/react/useId) 生成的 ID 添加前缀。多个根同时运行时可用它避免 ID 冲突。默认为空字符串。 |
+
+:::note
+自定义处理函数会替换默认处理函数。例如，提供 `onUncaughtError` 后，React Native 不再将未捕获错误报告为致命异常，因此它们不会显示在 LogBox 中。请在自定义处理函数中负责报告错误。
 :::
 
 ### 注册表

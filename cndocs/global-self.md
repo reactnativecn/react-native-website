@@ -8,3 +8,5 @@ title: self
 :::
 
 全局 `self` 属性，按照 Web 规范定义。
+
+`globalThis`（因此也包括 `global`、`self` 或 `window`）是 [`EventTarget`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget)，所以可在全局使用 [`addEventListener()`](global-addEventListener)、[`removeEventListener()`](global-removeEventListener) 和 [`dispatchEvent()`](global-dispatchEvent)。

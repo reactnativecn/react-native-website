@@ -73,3 +73,10 @@ export default function AccessingDocument() {
   - [`contains()`](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/contains)
   - [`getRootNode()`](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/getRootNode)
   - [`hasChildNodes()`](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/hasChildNodes)
+
+来自 [`EventTarget`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget)：
+
+- 方法
+  - [`addEventListener()`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener)
+  - [`removeEventListener()`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/removeEventListener)
+  - [`dispatchEvent()`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/dispatchEvent)

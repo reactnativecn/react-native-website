@@ -133,3 +133,10 @@ export default ViewWithRefs;
 - [`measureInWindow()`](/docs/next/legacy/direct-manipulation#measureinwindowcallback)
 - [`measureLayout()`](/docs/next/legacy/direct-manipulation#measurelayoutrelativetonativecomponentref-onsuccess-onfail)
 - [`setNativeProps()`](/docs/next/legacy/direct-manipulation#setnativeprops-with-touchableopacity)
+
+来自 [`EventTarget`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget)：
+
+- 方法
+  - [`addEventListener()`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener)
+  - [`removeEventListener()`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/removeEventListener)
+  - [`dispatchEvent()`](https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/dispatchEvent)
