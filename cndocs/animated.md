@@ -545,3 +545,119 @@ static reset();
 ### `attachNativeEvent`
 
 用于将动画值以命令式方式绑定到某个视图事件上。若可行，优先使用 `Animated.event` + `useNativeDriver: true`。
+
+---
+
+## Hooks
+
+这些 Hook 只创建一次动画值，并在每次渲染时返回同一个实例，因此无需使用 `useRef` 或 `useMemo`。
+
+### `useAnimatedColor()`
+
+```tsx
+useAnimatedColor(
+  initialValue?: ColorValue | RgbaAnimatedValue | RgbaValue | null,
+  config?: {useNativeDriver: boolean},
+): Animated.Color;
+```
+
+返回一个 `Animated.Color`，可通过 [`timing()`](animated#timing) 或 [`spring()`](animated#spring) 动画到另一个 `Animated.Color`，并用于颜色样式属性。`initialValue` 的类型为 [`InputValue`](#inputvalue)，可以是颜色（例如 `'#ff0000'` 或 `'rgba(0, 0, 0, 0.5)'`)，也可以是包含 `r`、`g`、`b` 和 `a` 值的对象。
+
+```tsx
+const backgroundColor = useAnimatedColor('#ffffff');
+
+Animated.timing(backgroundColor, {
+  toValue: new Animated.Color('#000000'),
+  duration: 300,
+  useNativeDriver: false,
+}).start();
+```
+
+---
+
+### `useAnimatedValue()`
+
+```tsx
+useAnimatedValue(initialValue: number, config?: AnimatedConfig): Animated.Value;
+```
+
+返回以 `initialValue` 初始化的 [`Animated.Value`](animatedvalue)。
+
+```tsx
+const opacity = useAnimatedValue(0);
+```
+
+---
+
+### `useAnimatedValueXY()`
+
+```tsx
+useAnimatedValueXY(
+  initialValue: {x: number, y: number},
+  config?: AnimatedConfig,
+): Animated.ValueXY;
+```
+
+返回以 `initialValue` 初始化的 [`Animated.ValueXY`](animatedvaluexy)。
+
+```tsx
+const position = useAnimatedValueXY({x: 0, y: 0});
+```
+
+---
+
+## 类型定义
+
+### InputValue
+
+[`useAnimatedColor()`](#useanimatedcolor) 和 `Animated.Color` 构造函数所接受的 `initialValue` 类型。它可以是[颜色](colors)、包含 `r`、`g`、`b`、`a` 数值的对象、包含对应动画值的对象，或 `null`/`undefined`。
+
+**示例：**
+
+```tsx
+// A color
+useAnimatedColor('rgba(255, 0, 0, 0.5)');
+
+// An RgbaValue
+useAnimatedColor({r: 255, g: 0, b: 0, a: 1});
+
+// An RgbaAnimatedValue
+useAnimatedColor({
+  r: new Animated.Value(255),
+  g: new Animated.Value(0),
+  b: new Animated.Value(0),
+  a: new Animated.Value(1),
+});
+```
+
+**取值：**
+
+#### `ColorValue`
+
+任意[颜色](colors)，例如颜色字符串（`'#ff0000'`、`'rgba(0, 0, 0, 0.5)'`）、[`PlatformColor`](platformcolor) 或 [`DynamicColorIOS`](dynamiccolorios) 值。
+
+#### `RgbaValue`
+
+包含颜色红、绿、蓝和 Alpha 通道的对象。所有键均为必填项。
+
+| 键  | 类型   | 是否可选 |
+| --- | ------ | -------- |
+| `r` | number | 否       |
+| `g` | number | 否       |
+| `b` | number | 否       |
+| `a` | number | 否       |
+
+#### `RgbaAnimatedValue`
+
+包含颜色红、绿、蓝和 Alpha 通道的对象，每个值均为 [`Animated.Value`](animatedvalue)。所有键均为必填项。
+
+| 键  | 类型                            | 是否可选 |
+| --- | ------------------------------- | -------- |
+| `r` | [Animated.Value](animatedvalue) | 否       |
+| `g` | [Animated.Value](animatedvalue) | 否       |
+| `b` | [Animated.Value](animatedvalue) | 否       |
+| `a` | [Animated.Value](animatedvalue) | 否       |
+
+#### `null` 和 `undefined`
+
+未提供值时，颜色默认为不透明黑色（`{r: 0, g: 0, b: 0, a: 1}`）。

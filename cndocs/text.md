@@ -368,6 +368,18 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
 
 ---
 
+### `aria-hidden`
+
+指示该元素是否对辅助技术隐藏。
+
+例如，在包含同级视图 `A` 和 `B` 的窗口中，将视图 `B` 的 `aria-hidden` 设为 `true` 后，VoiceOver 会忽略 `B` 元素及其子元素。
+
+| Type    | Default |
+| ------- | ------- |
+| boolean | false   |
+
+---
+
 ### `aria-label`
 
 定义一个用于标记交互元素的字符串值。
@@ -620,6 +632,16 @@ React Native 实际上还是有一部分样式继承的实现，不过仅限于�
 ### `onResponderTerminationRequest`
 
 其他某个`View`想要成为响应者，并请求该`View`释放其响应者身份。返回`true`允许释放。
+
+| Type                                                      |
+| --------------------------------------------------------- |
+| `md ({nativeEvent: [PressEvent](pressevent)}) => boolean` |
+
+---
+
+### `onStartShouldSetResponder`
+
+触摸开始时，如果 `Text` 元素希望成为响应者，则返回 `true`。
 
 | Type                                                      |
 | --------------------------------------------------------- |

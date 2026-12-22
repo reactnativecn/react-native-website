@@ -381,12 +381,15 @@ export default MultilineTextInputExample;
 - `'link'`
 - `'address'`
 - `'calendarEvent'`
+- `'trackingNumber'`
+- `'flightNumber'`
+- `'lookupSuggestion'`
 - `'none'`
 - `'all'`
 
-| Type                                                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('phoneNumber', 'link', 'address', 'calendarEvent', 'none', 'all'), ,array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'none', 'all') |
+| Type                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('phoneNumber', 'link', 'address', 'calendarEvent', 'trackingNumber', 'flightNumber', 'lookupSuggestion', 'none', 'all'), array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'trackingNumber', 'flightNumber', 'lookupSuggestion', 'none', 'all') |
 
 ---
 
@@ -596,6 +599,7 @@ _iOS Only_
 下面的值仅 iOS 可用：
 
 - `ascii-capable`
+- `ascii-capable-number-pad`
 - `numbers-and-punctuation`
 - `name-phone-pad`
 - `twitter`
@@ -607,9 +611,141 @@ _Android Only_
 
 - `visible-password`
 
-| Type                                                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('default', 'email-address', 'numeric', 'phone-pad', 'ascii-capable', 'numbers-and-punctuation', 'url', 'number-pad', 'name-phone-pad', 'decimal-pad', 'twitter', 'web-search', 'visible-password') |
+| Type                                                                                                                                                                                                                                |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('default', 'email-address', 'numeric', 'phone-pad', 'ascii-capable', 'ascii-capable-number-pad', 'numbers-and-punctuation', 'url', 'number-pad', 'name-phone-pad', 'decimal-pad', 'twitter', 'web-search', 'visible-password') |
+
+#### 示例
+
+```SnackPlayer name=TextInput%20keyboardType&supportedPlatforms=ios,android&ext=tsx
+import {useRef, useState, type ComponentRef} from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  useColorScheme,
+  type TextInputProps,
+} from 'react-native';
+import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
+
+type KeyboardType = NonNullable<TextInputProps['keyboardType']>;
+
+const KEYBOARD_TYPES: {value: KeyboardType; platform?: 'iOS' | 'Android'}[] = [
+  {value: 'default'},
+  {value: 'number-pad'},
+  {value: 'decimal-pad'},
+  {value: 'numeric'},
+  {value: 'email-address'},
+  {value: 'phone-pad'},
+  {value: 'url'},
+  {value: 'ascii-capable', platform: 'iOS'},
+  {value: 'ascii-capable-number-pad', platform: 'iOS'},
+  {value: 'numbers-and-punctuation', platform: 'iOS'},
+  {value: 'name-phone-pad', platform: 'iOS'},
+  {value: 'twitter', platform: 'iOS'},
+  {value: 'web-search', platform: 'iOS'},
+  {value: 'visible-password', platform: 'Android'},
+];
+
+const App = () => {
+  const [keyboardType, setKeyboardType] = useState<KeyboardType>('default');
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const isDark = useColorScheme() === 'dark';
+  const textColor = isDark ? 'white' : 'black';
+
+  const select = (value: KeyboardType) => {
+    setKeyboardType(value);
+    // Keep the keyboard open while switching between values.
+    inputRef.current?.focus();
+  };
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView
+        style={[
+          styles.container,
+          {backgroundColor: isDark ? 'black' : 'white'},
+        ]}>
+        <Text style={[styles.current, {color: textColor}]}>
+          keyboardType="{keyboardType}"
+        </Text>
+        <TextInput
+          ref={inputRef}
+          style={[styles.input, {color: textColor}]}
+          placeholder="点按此处打开键盘"
+          placeholderTextColor="gray"
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType={keyboardType}
+        />
+        <View style={styles.row}>
+          {KEYBOARD_TYPES.map(({value, platform}) => (
+            <Pressable
+              key={value}
+              onPress={() => select(value)}
+              style={[
+                styles.button,
+                keyboardType === value && styles.selected,
+              ]}>
+              <Text
+                style={
+                  keyboardType === value
+                    ? styles.selectedText
+                    : {color: textColor}
+                }>
+                {value}
+                {platform ? ` (${platform})` : ''}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 12,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginVertical: 8,
+  },
+  button: {
+    borderWidth: 1,
+    borderColor: 'gray',
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+  },
+  selected: {
+    backgroundColor: 'dodgerblue',
+    borderColor: 'dodgerblue',
+  },
+  selectedText: {
+    color: 'white',
+  },
+  current: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginVertical: 8,
+  },
+  input: {
+    height: 40,
+    borderWidth: 1,
+    borderColor: 'gray',
+    padding: 10,
+  },
+});
+
+export default App;
+```
 
 ---
 
@@ -736,6 +872,16 @@ _Android Only_
 | Type     |
 | -------- |
 | function |
+
+---
+
+### `onPress`
+
+检测到单次点按手势时调用。
+
+| Type                                                   |
+| ------------------------------------------------------ |
+| `md ({nativeEvent: [PressEvent](pressevent)}) => void` |
 
 ---
 
@@ -924,6 +1070,140 @@ _iOS Only_
 | --------------------------------------------------------------------------------------------------------------------------------- |
 | enum('done', 'go', 'next', 'search', 'send', 'none', 'previous', 'default', 'emergency-call', 'google', 'join', 'route', 'yahoo') |
 
+#### 示例
+
+```SnackPlayer name=TextInput%20returnKeyType&supportedPlatforms=ios,android&ext=tsx
+import {useRef, useState, type ComponentRef} from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  useColorScheme,
+  type TextInputProps,
+} from 'react-native';
+import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
+
+type ReturnKeyType = NonNullable<TextInputProps['returnKeyType']>;
+
+const RETURN_KEY_TYPES: {
+  value: ReturnKeyType;
+  platform?: 'iOS' | 'Android';
+}[] = [
+  {value: 'done'},
+  {value: 'go'},
+  {value: 'next'},
+  {value: 'search'},
+  {value: 'send'},
+  {value: 'none', platform: 'Android'},
+  {value: 'previous', platform: 'Android'},
+  {value: 'default', platform: 'iOS'},
+  {value: 'emergency-call', platform: 'iOS'},
+  {value: 'google', platform: 'iOS'},
+  {value: 'join', platform: 'iOS'},
+  {value: 'route', platform: 'iOS'},
+  {value: 'yahoo', platform: 'iOS'},
+];
+
+const App = () => {
+  const [returnKeyType, setReturnKeyType] = useState<ReturnKeyType>('done');
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const isDark = useColorScheme() === 'dark';
+  const textColor = isDark ? 'white' : 'black';
+
+  const select = (value: ReturnKeyType) => {
+    setReturnKeyType(value);
+    // Keep the keyboard open while switching between values.
+    inputRef.current?.focus();
+  };
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView
+        style={[
+          styles.container,
+          {backgroundColor: isDark ? 'black' : 'white'},
+        ]}>
+        <Text style={[styles.current, {color: textColor}]}>
+          returnKeyType="{returnKeyType}"
+        </Text>
+        <TextInput
+          ref={inputRef}
+          style={[styles.input, {color: textColor}]}
+          placeholder="点按此处打开键盘"
+          placeholderTextColor="gray"
+          autoCapitalize="none"
+          autoCorrect={false}
+          returnKeyType={returnKeyType}
+        />
+        <View style={styles.row}>
+          {RETURN_KEY_TYPES.map(({value, platform}) => (
+            <Pressable
+              key={value}
+              onPress={() => select(value)}
+              style={[
+                styles.button,
+                returnKeyType === value && styles.selected,
+              ]}>
+              <Text
+                style={
+                  returnKeyType === value
+                    ? styles.selectedText
+                    : {color: textColor}
+                }>
+                {value}
+                {platform ? ` (${platform})` : ''}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 12,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginVertical: 8,
+  },
+  button: {
+    borderWidth: 1,
+    borderColor: 'gray',
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+  },
+  selected: {
+    backgroundColor: 'dodgerblue',
+    borderColor: 'dodgerblue',
+  },
+  selectedText: {
+    color: 'white',
+  },
+  current: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginVertical: 8,
+  },
+  input: {
+    height: 40,
+    borderWidth: 1,
+    borderColor: 'gray',
+    padding: 10,
+  },
+});
+
+export default App;
+```
+
 ### `rejectResponderTermination` <div className="label ios">iOS</div>
 
 如果为 `true`，允许 TextInput 将触摸事件传递给父组件。这样像 SwipeableListView 这样的组件就可以在 iOS 上从 TextInput 开始滑动（Android 默认就是这种行为）。如果为 `false`，则 TextInput 会始终请求自己处理输入事件（除非被禁用）。默认值为 `true`。
@@ -1075,6 +1355,23 @@ _iOS Only_
 
 ---
 
+### `textAlignVertical` <div className="label android">Android</div>
+
+将输入文本对齐到输入框的顶部、中央或底部。默认值为 `auto`。
+
+`textAlignVertical` 的可选值：
+
+- `auto`
+- `top`
+- `bottom`
+- `center`
+
+| Type                                    |
+| --------------------------------------- |
+| enum('auto', 'top', 'bottom', 'center') |
+
+---
+
 ### `textContentType` <div className="label ios">iOS</div>
 
 向键盘和系统提供用户输入内容的语义信息，让系统更好地理解该字段的用途。
@@ -1101,6 +1398,8 @@ Possible values for `textContentType` are:
 - `birthdateDay` (iOS 17+)
 - `birthdateMonth` (iOS 17+)
 - `birthdateYear` (iOS 17+)
+- `cellularEID` (iOS 17.4+)
+- `cellularIMEI` (iOS 17.4+)
 - `countryName`
 - `creditCardExpiration` (iOS 17+)
 - `creditCardExpirationMonth` (iOS 17+)
@@ -1112,8 +1411,10 @@ Possible values for `textContentType` are:
 - `creditCardNumber`
 - `creditCardSecurityCode` (iOS 17+)
 - `creditCardType` (iOS 17+)
+- `dateTime`
 - `emailAddress`
 - `familyName`
+- `flightNumber`
 - `fullStreetAddress`
 - `givenName`
 - `jobTitle`
@@ -1128,6 +1429,7 @@ Possible values for `textContentType` are:
 - `organizationName`
 - `password`
 - `postalCode`
+- `shipmentTrackingNumber`
 - `streetAddressLine1`
 - `streetAddressLine2`
 - `sublocality`
@@ -1135,9 +1437,9 @@ Possible values for `textContentType` are:
 - `URL`
 - `username`
 
-| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| enum('none', 'addressCity', 'addressCityAndState', 'addressState', 'birthdate', 'birthdateDay', 'birthdateMonth', 'birthdateYear', 'countryName', 'creditCardExpiration', 'creditCardExpirationMonth', 'creditCardExpirationYear', 'creditCardFamilyName', 'creditCardGivenName', 'creditCardMiddleName', 'creditCardName', 'creditCardNumber', 'creditCardSecurityCode', 'creditCardType', 'emailAddress', 'familyName', 'fullStreetAddress', 'givenName', 'jobTitle', 'location', 'middleName', 'name', 'namePrefix', 'nameSuffix', 'newPassword', 'nickname', 'oneTimeCode', 'organizationName', 'password', 'postalCode', 'streetAddressLine1', 'streetAddressLine2', 'sublocality', 'telephoneNumber', 'URL', 'username') |
+| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('none', 'addressCity', 'addressCityAndState', 'addressState', 'birthdate', 'birthdateDay', 'birthdateMonth', 'birthdateYear', 'cellularEID', 'cellularIMEI', 'countryName', 'creditCardExpiration', 'creditCardExpirationMonth', 'creditCardExpirationYear', 'creditCardFamilyName', 'creditCardGivenName', 'creditCardMiddleName', 'creditCardName', 'creditCardNumber', 'creditCardSecurityCode', 'creditCardType', 'dateTime', 'emailAddress', 'familyName', 'flightNumber', 'fullStreetAddress', 'givenName', 'jobTitle', 'location', 'middleName', 'name', 'namePrefix', 'nameSuffix', 'newPassword', 'nickname', 'oneTimeCode', 'organizationName', 'password', 'postalCode', 'shipmentTrackingNumber', 'streetAddressLine1', 'streetAddressLine2', 'sublocality', 'telephoneNumber', 'URL', 'username') |
 
 ---
 
