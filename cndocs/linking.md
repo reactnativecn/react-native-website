@@ -649,7 +649,7 @@ static addEventListener(
 ): EventSubscription;
 ```
 
-通过监听 `url` 事件类型并提供处理程序，为链接更改添加处理程序。
+通过监听 `url` 事件类型并提供处理程序，为链接更改添加处理程序。返回一个 [`EventSubscription`](eventsubscription)。
 
 ---
 

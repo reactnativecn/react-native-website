@@ -71,18 +71,7 @@ static showActionSheetWithOptions: (
 );
 ```
 
-在 iOS 设备上显示一个 ActionSheet 弹出框，其中 `options` 参数为一个对象，其属性必须包含以下一项或多项：
-
-- `options`（字符串数组）- 按钮标题列表（必需）
-- `cancelButtonIndex`（整数）- `options` 中取消按钮的索引
-- `cancelButtonTintColor`（字符串）- 用于改变取消按钮文本颜色的[颜色](colors)值
-- `destructiveButtonIndex`（整数或整数数组）- `options` 中破坏性按钮的索引
-- `title`（字符串）- 显示在操作表上方的标题
-- `message`（字符串）- 显示在标题下方的消息
-- `anchor`（数字）- 操作表应锚定的节点（用于 iPad）
-- `tintColor`（字符串）- 用于非破坏性按钮标题的[颜色](colors)值
-- `disabledButtonIndices`（数字数组）- 应禁用的按钮索引列表
-- `userInterfaceStyle`（字符串）- 用于操作表的界面样式，可以设置为 `light` 或 `dark`，否则将使用默认的系统样式
+在 iOS 设备上显示一个 ActionSheet 弹出框，其中 `options` 参数为一个 [`ActionSheetIOSOptions`](actionsheetios#actionsheetiosoptions)。
 
 `callback` 函数仅接受一个参数，即所点击按钮的从零开始的索引。
 
@@ -142,3 +131,27 @@ static showShareActionSheetWithOptions: (
 
 - 一个表示成功与否的布尔值
 - 成功时返回一个表示分享方式的字符串
+
+## 类型定义
+
+### ActionSheetIOSOptions
+
+| 类型   |
+| ------ |
+| object |
+
+**属性：**
+
+| 名称                                                     | 类型            | 说明                                                 |
+| -------------------------------------------------------- | --------------- | ---------------------------------------------------- |
+| options <div className="label basic required">必需</div> | 字符串数组      | 按钮标题列表。                                       |
+| title                                                    | string          | 显示在操作表上方的标题。                             |
+| message                                                  | string          | 显示在标题下方的消息。                               |
+| destructiveButtonIndex                                   | 数字或数字数组  | `options` 中破坏性按钮的索引。                       |
+| cancelButtonIndex                                        | number          | `options` 中取消按钮的索引。                         |
+| anchor                                                   | number          | 操作表应锚定的节点（用于 iPad）。                    |
+| tintColor                                                | [color](colors) | 非破坏性按钮标题使用的颜色。                         |
+| cancelButtonTintColor                                    | [color](colors) | 取消按钮文本使用的颜色。                             |
+| disabledButtonTintColor                                  | [color](colors) | 禁用按钮文本使用的颜色。                             |
+| userInterfaceStyle                                       | string          | 操作表使用的界面样式，可以设置为 `light` 或 `dark`。 |
+| disabledButtonIndices                                    | 数字数组        | 应禁用的按钮索引列表。                               |

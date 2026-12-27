@@ -417,9 +417,9 @@ export default App;
 
 ### `borderTopWidth`
 
-| 类型                      |
-| ------------------------- |
-| number, string (百分比值) |
+| 类型   |
+| ------ |
+| number |
 
 ---
 

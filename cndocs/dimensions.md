@@ -108,7 +108,7 @@ static addEventListener(
 ): EventSubscription;
 ```
 
-添加一个事件监听函数。目前支持的事件有：
+添加一个事件监听函数。返回一个 [`EventSubscription`](eventsubscription)。目前支持的事件有：
 
 - `change`：在`Dimensions`对象内部的属性发生变化时触发。事件处理程序的参数是一个[`DimensionsPayload`](#dimensionspayload)对象。
 

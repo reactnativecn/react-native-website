@@ -81,7 +81,7 @@ static addListener: (
 
 `addListener`用于注册一个 JavaScript 函数来监听处理原生键盘通知事件。
 
-此方法会返回监听函数的引用。
+此方法会返回一个 [`EventSubscription`](eventsubscription)，即监听函数的引用。
 
 **参数：**
 

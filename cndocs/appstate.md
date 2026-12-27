@@ -128,7 +128,7 @@ static addEventListener(
 ): EventSubscription;
 ```
 
-设置一个在 AppState 上发生指定事件类型时调用的函数。`type` 的有效值参见[上方列出的事件](#事件)。返回 `EventSubscription`。
+设置一个在 AppState 上发生指定事件类型时调用的函数。`type` 的有效值参见[上方列出的事件](#事件)。返回 [`EventSubscription`](eventsubscription)。
 
 ## 属性
 
