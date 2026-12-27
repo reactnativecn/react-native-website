@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-`BackHandler.addEventListener` 创建一个事件监听器并返回一个 `EventSubscription` 对象，应使用 `EventSubscription.remove` 方法清除该对象。
+`BackHandler.addEventListener` 创建一个事件监听器并返回一个 [`EventSubscription`](eventsubscription) 对象，应使用 [`EventSubscription.remove`](eventsubscription#remove) 方法清除该对象。
 
 ## 与 React 导航一起使用
 
@@ -126,6 +126,8 @@ static addEventListener(
   handler: () => boolean | null | undefined,
 ): EventSubscription;
 ```
+
+返回一个 [`EventSubscription`](eventsubscription)。
 
 ---
 

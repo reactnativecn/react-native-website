@@ -3,6 +3,8 @@ id: pressable
 title: Pressable
 ---
 
+import RNRepoLink from '@site/core/RNRepoLink';
+
 `Pressable` 是一个核心组件的封装，它可以检测到任意子组件的不同阶段的按压交互情况。
 
 ```tsx
@@ -46,7 +48,7 @@ title: Pressable
 </figure>
 
 :::info
-`Pressable` 使用了 React Native 的 `Pressability` API。查看 [Pressability](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Pressability/Pressability.js#L350) 的实现，了解更多关于 Pressability 的状态机流程和原理。
+`Pressable` 使用了 React Native 的 `Pressability` API。要在现有组件上直接应用按压处理而不添加 `Pressable` 包装器，请参阅 [`usePressability`](#usepressability)。有关 Pressability 状态机的更多信息，请参阅其 <RNRepoLink href="/packages/react-native/Libraries/Pressability/Pressability.js#L342">实现</RNRepoLink>。
 :::
 
 ## 示例
@@ -171,6 +173,34 @@ export default App;
   <Text>Press me</Text>
 </Pressable>
 ```
+
+## 钩子
+
+### `usePressability`
+
+使用 `usePressability` 可以将按压处理直接添加到现有的宿主组件（例如 `View`），而无需添加 `Pressable` 包装器。
+对于大多数使用场景，`Pressable` 已经足够；但有时直接使用 Pressability 的事件处理程序会更方便。
+
+```tsx
+import type {PropsWithChildren} from 'react';
+import {usePressability, View} from 'react-native';
+
+function CustomPressable({
+  onPress,
+  children,
+}: PropsWithChildren<{onPress: () => void}>) {
+  const eventHandlers = usePressability({onPress});
+  return <View {...eventHandlers}>{children}</View>;
+}
+```
+
+该钩子接收 [`PressabilityConfig`](pressable#pressabilityconfig)，并返回可展开到宿主组件上的 `PressabilityEventHandlers`。这两种类型都从 `react-native` 导出。
+
+```tsx
+usePressability(config?: PressabilityConfig | null): PressabilityEventHandlers | null;
+```
+
+传入 `null` 或 `undefined` 可以延迟初始化。初始化完成前，该钩子返回 `null`；初始化后，它会一直保持激活状态，直到组件卸载。
 
 ## Props
 
@@ -320,12 +350,46 @@ export default App;
 | ------ |
 | object |
 
-**Properties:**
+**属性：**
 
-| Name       | Type                                              | Required | Description                                                                                                                  |
-| ---------- | ------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| color      | [color](colors) 或 [PlatformColor](platformcolor) | No       | 定义波纹的颜色。                                                                                                             |
-| borderless | boolean                                           | No       | 定义波纹效果是否包含边框。                                                                                                   |
-| radius     | number                                            | No       | 定义波纹的半径。                                                                                                             |
-| foreground | boolean                                           | No       | 设为 true 可将波纹效果添加到视图的前景而非背景。当子视图有自己的背景色或者你在显示图片时，这很有用，可以避免波纹效果被遮挡。 |
-| alpha      | number                                            | No       | 控制波纹的不透明度。取值范围为 `0.0`（完全透明）到 `1.0`（完全不透明）。该值会叠加应用于颜色自身已有的 alpha 值。            |
+| 名称       | 类型                                              | 说明                                                                                                                         |
+| ---------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| color      | [color](colors) 或 [PlatformColor](platformcolor) | 定义波纹的颜色。                                                                                                             |
+| borderless | boolean                                           | 定义波纹效果是否包含边框。                                                                                                   |
+| radius     | number                                            | 定义波纹的半径。                                                                                                             |
+| foreground | boolean                                           | 设为 true 可将波纹效果添加到视图的前景而非背景。当子视图有自己的背景色或者你在显示图片时，这很有用，可以避免波纹效果被遮挡。 |
+| alpha      | number                                            | 控制波纹的不透明度。取值范围为 `0.0`（完全透明）到 `1.0`（完全不透明）。该值会叠加应用于颜色自身已有的 alpha 值。            |
+
+### PressabilityConfig
+
+`usePressability` 钩子的配置。
+
+| 类型   |
+| ------ |
+| object |
+
+**属性：**
+
+| 名称                 | 类型                                           | 说明                                              |
+| -------------------- | ---------------------------------------------- | ------------------------------------------------- |
+| android_disableSound | boolean                                        | `onPress` 触发时禁用 Android 系统声音。           |
+| blockNativeResponder | boolean                                        | 按压激活期间阻止其他组件成为响应者。              |
+| cancelable           | boolean                                        | 父级手势（例如滚动事件）是否可以中断按压。        |
+| delayHoverIn         | number                                         | 悬停开始后到调用 `onHoverIn` 前的等待时长。       |
+| delayHoverOut        | number                                         | 悬停结束后到调用 `onHoverOut` 前的等待时长。      |
+| delayLongPress       | number                                         | `delayPressIn` 之后到将按压判定为长按前的时长。   |
+| delayPressIn         | number                                         | 按下后到调用 `onPressIn` 前的等待时长。           |
+| delayPressOut        | number                                         | 松开后到调用 `onPressOut` 前的等待时长。          |
+| disabled             | boolean                                        | 是否禁用按压手势的初始化。                        |
+| hitSlop              | [Rect](rect) 或 number                         | 元素外部可开始按压的额外距离。                    |
+| minPressDuration     | number                                         | 调用 `onPressIn` 和 `onPressOut` 之间的最短时长。 |
+| onBlur               | `md (event: BlurEvent) => unknown`             | 元素失去焦点后调用。                              |
+| onFocus              | `md (event: FocusEvent) => unknown`            | 元素获得焦点后调用。                              |
+| onHoverIn            | `md (event: MouseEvent) => unknown`            | 悬停激活时调用，用于提供视觉反馈。                |
+| onHoverOut           | `md (event: MouseEvent) => unknown`            | 悬停结束时调用，用于撤销视觉反馈。                |
+| onLongPress          | `md (event: GestureResponderEvent) => unknown` | 触发长按手势时调用。                              |
+| onPress              | `md (event: GestureResponderEvent) => unknown` | 触发按压手势时调用。                              |
+| onPressIn            | `md (event: GestureResponderEvent) => unknown` | 按压激活时调用，用于提供视觉反馈。                |
+| onPressMove          | `md (event: GestureResponderEvent) => unknown` | 按压位置移动时调用。                              |
+| onPressOut           | `md (event: GestureResponderEvent) => unknown` | 按压结束时调用，用于撤销视觉反馈。                |
+| pressRectOffset      | [Rect](rect) 或 number                         | 按压保持激活状态时，触控区域外部的额外距离。      |

@@ -106,10 +106,10 @@ static share(content: ShareContent, options?: ShareOptions);
 
 **属性：**
 
-| 名称                                                     | 类型   | 说明                                                                                                                                                                                                                                                                                                                                             |
-| -------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| content <div className="label basic required">必需</div> | object | `message` - 要分享的消息<br/>`url` - 要分享的网址 <div className="label ios">iOS</div><br/>`title` - 消息的标题 <div className="label android">Android</div><hr/>至少需要提供 `url` 或 `message` 中的一个。                                                                                                                                      |
-| options                                                  | object | `dialogTitle` <div className="label android">Android</div><br/>`excludedActivityTypes` <div className="label ios">iOS</div><br/>`subject` - 通过邮件分享时的主题 <div className="label ios">iOS</div><br/>`tintColor` <div className="label ios">iOS</div><br/>`anchor` - 操作表应锚定到的节点（用于 iPad） <div className="label ios">iOS</div> |
+| 名称                                                     | 类型                               | 说明                                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| content <div className="label basic required">必需</div> | [ShareContent](share#sharecontent) | `message` - 要分享的消息<br/>`url` - 要分享的网址 <div className="label ios">iOS</div><br/>`title` - 消息的标题 <div className="label android">Android</div><hr/>至少需要提供 `url` 或 `message` 中的一个。                                                                                                                                      |
+| options                                                  | [ShareOptions](share#shareoptions) | `dialogTitle` <div className="label android">Android</div><br/>`excludedActivityTypes` <div className="label ios">iOS</div><br/>`subject` - 通过邮件分享时的主题 <div className="label ios">iOS</div><br/>`tintColor` <div className="label ios">iOS</div><br/>`anchor` - 操作表应锚定到的节点（用于 iPad） <div className="label ios">iOS</div> |
 
 ---
 
@@ -132,3 +132,47 @@ static dismissedAction: 'dismissedAction';
 ```
 
 表示对话框已被关闭。
+
+## 类型定义
+
+### ShareContent
+
+该对象有两种形式：要么必须提供 `message` 而 `url` 可选，要么必须提供 `url` 而 `message` 可选。
+
+| 类型   |
+| ------ |
+| object |
+
+**`message` 必需时的属性：**
+
+| 名称                                                     | 类型   |
+| -------------------------------------------------------- | ------ |
+| message <div className="label basic required">必需</div> | string |
+| title                                                    | string |
+| url                                                      | string |
+
+**`url` 必需时的属性：**
+
+| 名称                                                 | 类型   |
+| ---------------------------------------------------- | ------ |
+| message                                              | string |
+| title                                                | string |
+| url <div className="label basic required">必需</div> | string |
+
+---
+
+### ShareOptions
+
+| 类型   |
+| ------ |
+| object |
+
+**属性：**
+
+| 名称                  | 类型            |
+| --------------------- | --------------- |
+| dialogTitle           | string          |
+| excludedActivityTypes | 字符串数组      |
+| tintColor             | [color](colors) |
+| subject               | string          |
+| anchor                | number          |

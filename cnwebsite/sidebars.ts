@@ -355,6 +355,7 @@ export default {
     内部对象类型: [
       'boxshadowvalue',
       'dropshadowvalue',
+      'eventsubscription',
       'layoutevent',
       'pressevent',
       'react-node',
