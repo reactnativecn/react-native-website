@@ -4,6 +4,7 @@ title: 更新
 ---
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
+import PushyEntry from '@site/core/PushyEntry';
 
 时刻将 React Native 更新到最新的版本，可以获得更多 API、视图、开发者工具以及其他一些好东西（译注：官方开发任务繁重，人手紧缺，几乎不会对旧版本提供维护支持，所以即便更新可能带来一些兼容上的变更，但建议开发者还是尽一切可能第一时间更新）。由于一个完整的 React Native 项目是由 Android 项目、iOS 项目和 JavaScript 项目组成的，且都打包在一个 npm 包中，所以升级可能会有一些麻烦。我们会尽量简化这一流程。你可以在项目目录下使用`npx react-native info`命令查看当前的版本。
 
@@ -53,6 +54,10 @@ yarn add react@{{REACT_VERSION}}
 #### 我已经完成了所有变更，但我的应用仍在使用旧版本
 
 这些错误通常与缓存有关，建议安装 [react-native-clean-project](https://github.com/pmadruga/react-native-clean-project) 来清除所有项目的缓存，然后重新运行。
+
+{/* 中文网自有内容，同步上游翻译时请保留 */}
+
+<PushyEntry page="upgrading" />
 
 ## Expo 项目
 

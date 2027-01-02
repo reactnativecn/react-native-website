@@ -4,6 +4,7 @@ title: 使用 Hermes
 ---
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
+import PushyEntry from '@site/core/PushyEntry';
 
 <a href="https://hermesengine.dev">
   <img width={300} height={300} className="hermes-logo" src="/docs/assets/HermesLogo.svg" style={{height: "auto"}}/>
@@ -88,6 +89,10 @@ yarn ios --mode Release
 </Tabs>
 
 这将在构建时将 JavaScript 编译为 Hermes 字节码，从而提高应用在设备上的启动速度。
+
+{/* 中文网自有内容，同步上游翻译时请保留 */}
+
+<PushyEntry page="hermes" />
 
 ## 切换回 JavaScriptCore
 

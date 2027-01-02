@@ -4,6 +4,7 @@ title: 上架 App Store
 ---
 
 import ThemedImage from '@theme/ThemedImage';
+import PushyEntry from '@site/core/PushyEntry';
 
 上架应用的过程和任何其它原生 iOS 应用一样，但有一些额外的注意事项要考虑。
 
@@ -65,3 +66,7 @@ sources={{
 ### 3. 截图
 
 Apple Store 要求你提供最新设备的截图。可以在[这里](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/)找到相关设备的参考。请注意，如果为其他尺寸提供了截图，则某些显示尺寸的截图不是必需的。
+
+{/* 中文网自有内容，同步上游翻译时请保留 */}
+
+<PushyEntry page="publishing-to-app-store" />

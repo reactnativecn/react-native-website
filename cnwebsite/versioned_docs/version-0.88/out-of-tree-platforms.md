@@ -3,6 +3,8 @@ id: out-of-tree-platforms
 title: 多平台支持
 ---
 
+import PushyEntry from '@site/core/PushyEntry';
+
 React Native 不仅适用于 Android 和 iOS 设备——我们的合作伙伴和社区还维护着一些将 React Native 带到其他平台的项目，例如：
 
 **合作伙伴项目**
@@ -17,6 +19,10 @@ React Native 不仅适用于 Android 和 iOS 设备——我们的合作伙伴�
 - [React Native tvOS](https://github.com/react-native-tvos/react-native-tvos) - 面向 Apple TV 和 Android TV 设备的 React Native。
 - [React Native Web](https://github.com/necolas/react-native-web) - 基于 React DOM 在 Web 上运行 React Native。
 - [React Native Skia](https://github.com/react-native-skia/react-native-skia) - 使用 [Skia](https://skia.org/) 作为渲染器的 React Native。目前支持 Linux 和 macOS。
+
+{/* 中文网自有内容，同步上游翻译时请保留 */}
+
+<PushyEntry page="out-of-tree-platforms" />
 
 ## 创建你自己的 React Native 平台
 

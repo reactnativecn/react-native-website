@@ -4,6 +4,7 @@ title: 发布到 Google Play Store
 ---
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
+import PushyEntry from '@site/core/PushyEntry';
 
 Android 要求所有应用都有一个数字签名才会被允许安装在用户手机上。要通过 [Google Play 商店](https://play.google.com/store)发布你的 Android 应用，需要使用一个发布密钥对其进行签名，此后所有的更新也需要使用同一个密钥。自 2017 年起，借助 [Google Play 应用签名](https://developer.android.com/studio/publish/app-signing#app-signing-google-play)功能，Google Play 可以自动管理签名发布。但在将应用二进制文件上传到 Google Play 之前，仍需要使用上传密钥进行签名。Android 开发者官网上的[应用签名](https://developer.android.com/studio/publish/app-signing)文档描述了签名的细节。本指南旨在提供一个简化的签名和打包流程，以及打包 JavaScript 代码所需的步骤。
 
@@ -169,6 +170,10 @@ android {
 你可以把这些文件上传到支持设备定位的商店，如 [Amazon AppStore](https://developer.amazon.com/docs/app-submission/device-filtering-and-compatibility.html) 或 [F-Droid](https://f-droid.org/en/)，用户将自动获得适当的 APK。如果你想上传到其他不支持单个应用多个 APK 的商店（如 [APKFiles](https://www.apkfiles.com/)），请将 `universalApk false` 改为 `true`，以生成包含所有 CPU 架构的通用 APK。
 
 请注意，你还需要配置不同的版本代码，如官方 Android 文档[此页面](https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)所建议的。
+
+{/* 中文网自有内容，同步上游翻译时请保留 */}
+
+<PushyEntry page="signed-apk-android" />
 
 ## 启用 Proguard 来减少 APK 的大小（可选）
 
